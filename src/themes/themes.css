@@ -1,0 +1,54 @@
+[data-theme="Deep Dark"] {
+  --bg: #070a11;
+  --panel: #0c111d;
+  --border: #252e40;
+  --text: #f3f6ff;
+  --sub: #a7b2c8;
+  --one: #49e4e7;
+  --two: #64aeff;
+  --three: #b094ff;
+  --four: #ff8ec6;
+  --five: #ffbd69;
+  --on: #041318;
+}
+[data-theme="Light"] {
+  --bg: #f5f8fc;
+  --panel: white;
+  --border: #c3cfde;
+  --text: #101c31;
+  --sub: #43546c;
+  --one: #005ebe;
+  --two: #007181;
+  --three: #6832b9;
+  --four: #aa2266;
+  --five: #95430b;
+  --on: white;
+}
+[data-theme="Matrix-lite"] {
+  --bg: #030c08;
+  --panel: #07160f;
+  --border: #244331;
+  --text: #e9fff0;
+  --sub: #a4cab3;
+  --one: #68ff98;
+  --two: #41ebbd;
+  --three: #acfa75;
+  --four: #d5e578;
+  --five: #9fffd0;
+  --on: #001208;
+}
+.l0 {
+  --tone: var(--one);
+}
+.l1 {
+  --tone: var(--two);
+}
+.l2 {
+  --tone: var(--three);
+}
+.l3 {
+  --tone: var(--four);
+}
+.l4 {
+  --tone: var(--five);
+}
