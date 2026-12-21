@@ -31,10 +31,8 @@ header .wrap {
   height: 72px;
 }
 .brand,
-nav > *,
-.hero a,
 .ask,
-.query label,
+.query .searchField,
 dialog a,
 .contacts a,
 .chat form {
@@ -47,19 +45,6 @@ dialog a,
   letter-spacing: -0.7px;
   font-weight: 680;
 }
-nav {
-  gap: 12px;
-}
-nav > * {
-  height: 39px;
-  padding: 0 14px;
-  font-size: 14px;
-  font-weight: 550;
-  border-radius: 9px;
-  border: 1px solid var(--border);
-  background: var(--panel);
-}
-nav > *:hover,
 .quick button:hover,
 .tags button:hover,
 .log button:hover {
@@ -100,13 +85,6 @@ select {
   width: 100%;
   opacity: 0;
 }
-.intro {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 26px;
-  padding: clamp(28px, 4.5vh, 66px) 0;
-}
 h1,
 h2,
 h3 {
@@ -118,39 +96,23 @@ h1 {
   font-size: clamp(42px, 4.7vw, 76px);
 }
 h1 span,
-.hero a:first-child,
 .query .lucide,
 .hint {
   color: var(--one);
 }
 p,
-.hero a:last-child,
 .query [role="status"],
-footer,
 small,
 .legend {
   color: var(--sub);
 }
-.hero p {
-  font-size: clamp(15px, 1.32vw, 20px);
-  margin: 8px 0 16px;
-}
-.hero b {
-  padding: 0 4px;
-}
-.hero a {
-  font-size: 14px;
-  font-weight: 550;
-  gap: 6px;
-}
-.hero a:hover,
 article a:hover {
   text-decoration: underline;
 }
 .query {
   width: min(46%, 530px);
 }
-.query label,
+.query .searchField,
 .chat form {
   width: 100%;
   border: 1px solid var(--border);
@@ -196,11 +158,10 @@ input::-webkit-search-cancel-button {
 }
 .query [role="status"],
 small,
-footer,
 .hint {
   font: 12px/1.6 var(--mono);
 }
-#network {
+#graph {
   scroll-margin-top: 84px;
   border: 1px solid var(--border);
   border-radius: 18px;
@@ -233,28 +194,14 @@ footer,
   stroke-width: 1.2;
 }
 .map .faded {
-  opacity: 0.18;
+  opacity: 0.54;
 }
 .map g.faded {
   opacity: 0.075;
 }
-.map g.active,
-.training g {
+.map g.active {
   stroke-width: 2.4;
   opacity: 0.92;
-}
-.training g {
-  animation: train 3s ease-in-out;
-}
-@keyframes train {
-  from {
-    stroke-width: 0.6;
-    opacity: 0.35;
-  }
-  to {
-    stroke-width: 3;
-    opacity: 1;
-  }
 }
 .node,
 .layer {
@@ -363,12 +310,9 @@ footer,
   background: var(--tone);
   margin-right: 8px;
 }
-footer.wrap {
-  padding: 22px 0 48px;
-}
+
 .ask,
-.chat,
-.trainingBox {
+.chat {
   position: fixed;
   right: 3%;
   bottom: 20px;
@@ -383,8 +327,7 @@ footer.wrap {
   border-radius: 30px;
   font-size: 14px;
 }
-.chat,
-.trainingBox {
+.chat {
   background: var(--panel);
   border-radius: 18px;
   padding: 20px;
@@ -406,15 +349,6 @@ footer.wrap {
 }
 .chat input {
   font-size: 16px;
-}
-.trainingBox {
-  left: 3%;
-  width: 230px;
-  color: var(--one);
-  font: 14px var(--mono);
-}
-.trainingBox button {
-  padding: 5px;
 }
 dialog {
   position: fixed;
@@ -530,9 +464,6 @@ article p,
   .query {
     width: 49%;
   }
-  .intro {
-    gap: 12px;
-  }
   .brand {
     font-size: 17px;
   }
@@ -544,25 +475,6 @@ article p,
   .brand span {
     display: none;
   }
-  nav {
-    gap: 5px;
-  }
-  nav > * {
-    height: 36px;
-    font-size: 12px;
-    padding: 0 8px;
-    gap: 5px;
-  }
-  nav .lucide {
-    width: 15px;
-  }
-  .intro {
-    display: block;
-    padding: 26px 2% 18px;
-  }
-  .hero p {
-    font-size: 14px;
-  }
   .query {
     margin-top: 22px;
     width: 100%;
@@ -570,7 +482,7 @@ article p,
   .query input {
     font-size: 16px;
   }
-  .query label {
+  .query .searchField {
     padding: 0 10px;
   }
   .quick {
@@ -611,9 +523,7 @@ article p,
     gap: 8px 15px;
     font-size: 12px;
   }
-  footer.wrap {
-    padding-bottom: 92px;
-  }
+
   dialog article {
     padding: 20px;
   }
@@ -671,4 +581,164 @@ article p,
 }
 [data-node="linkedin"] .orb::before {
   content: "in";
+}
+/* Quick paths into the same content as the map. */
+.hits {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
+.query > label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.searchField:focus-within {
+  outline: 2px solid var(--one);
+  outline-offset: 2px;
+}
+.searchField button,
+.panelBar button,
+.chat button[aria-label] {
+  padding: 9px;
+}
+.quick button,
+.hits button {
+  min-height: 35px;
+}
+.hits {
+  gap: 7px;
+  margin-top: 9px;
+}
+.hits button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--one);
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: var(--panel);
+}
+.hits button:hover,
+.hits button:focus-visible {
+  text-decoration: underline;
+}
+.hits svg {
+  width: 14px;
+}
+.panelBar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 12px 0;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+}
+dialog article {
+  padding-top: 0;
+  min-height: 100%;
+}
+dialog .hint {
+  color: var(--sub);
+}
+.certificate {
+  display: block;
+  margin: 8px 0;
+}
+.linear article h3:not(:first-child) {
+  font-size: 16px;
+}
+.chat {
+  max-height: calc(100dvh - 90px);
+  overflow: auto;
+}
+.chat .log > div {
+  padding: 10px 0;
+}
+.chat .log > div + div {
+  border-top: 1px solid var(--border);
+}
+.contacts a {
+  max-width: 100%;
+  align-items: center;
+}
+.contacts a:hover {
+  text-decoration: underline;
+}
+@media (min-width: 761px) and (max-width: 1000px) {
+  .query {
+    width: 46%;
+  }
+}
+@media (max-width: 760px) {
+  .home {
+    display: flex;
+    flex-direction: column;
+  }
+  .quick button {
+    font-size: 12px;
+    padding: 5px 7px;
+    min-height: 36px;
+  }
+  .query {
+    margin-top: 24px;
+  }
+  .query .searchField {
+    padding: 0 10px;
+  }
+  .query input::placeholder {
+    font-size: 13px;
+  }
+  .query [role="status"] {
+    font-size: 11px;
+  }
+  .hint {
+    display: none;
+  }
+  dialog article {
+    padding-top: 0;
+  }
+  .panelBar {
+    padding-block: 8px;
+  }
+}
+@media (max-width: 390px) {
+  .quick {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (min-width: 761px) {
+  .ask {
+    right: 8px;
+    bottom: 14px;
+    padding: 13px;
+  }
+  .ask span {
+    display: none;
+  }
+  .ask:hover span,
+  .ask:focus-visible span {
+    display: block;
+  }
+}
+.contacts button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+.contacts button:hover {
+  border-color: var(--one);
+}
+.map .node {
+  scroll-margin-block: 90px;
+}
+.log button,
+.tags button {
+  min-height: 38px;
 }

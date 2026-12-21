@@ -1,3 +1,4 @@
+import { Certificates } from "./Certificates";
 import { useEffect } from "react";
 import { useAnimate } from "framer-motion/mini";
 import { X, Download } from "lucide-react";
@@ -26,6 +27,14 @@ export function Content({ id }: { id: string }) {
   if (p)
     return (
       <>
+        {p.screenshot && (
+          <img
+            className="projectShot"
+            src={p.screenshot}
+            alt={p.title + " interface"}
+            loading="lazy"
+          />
+        )}
         <p>{p.description}</p>
         {p.year && <p>{p.year}</p>}
         <h3>Problem</h3>
@@ -35,11 +44,13 @@ export function Content({ id }: { id: string }) {
         <h3>Tech stack</h3>
         <Tags items={p.stack} />
         <h3>My role</h3>
-        <p>{p.role}</p>
+        {p.role.split("\n\n").map((text) => (
+          <p key={text}>{text}</p>
+        ))}
         <h3>Outcome</h3>
         <p>{p.outcome}</p>
         {p.demoUrl && <a href={p.demoUrl}>Live demo ↗</a>}{" "}
-        {p.repoUrl && <a href={p.repoUrl}>Source code ↗</a>}
+        {p.repoUrl && <a href={p.repoUrl}>View on GitHub ↗</a>}
       </>
     );
   if (s) return <Tags items={s.items} />;
@@ -52,6 +63,7 @@ export function Content({ id }: { id: string }) {
         </p>
         <p>{profile.location}</p>
         <p>{profile.bio}</p>
+        <p>{profile.community}</p>
         <p>Spoken languages: {profile.spoken}</p>
         <Tags
           items={[
@@ -73,11 +85,7 @@ export function Content({ id }: { id: string }) {
         <Tags items={education.coursework} />
         <p>{education.school}</p>
         <h3>Certificates</h3>
-        {education.certificates.map(([label, url]) => (
-          <a key={url} href={url}>
-            {label} ↗
-          </a>
-        ))}
+        <Certificates />
       </>
     );
   return <ContactPanel id={id} />;
@@ -132,7 +140,7 @@ export function DetailPanel({
       }}
     >
       <article ref={scope} className={"l" + node.layer}>
-        <div className="flex items-center justify-between">
+        <div className="panelBar flex items-center justify-between">
           <small>{node.kind}</small>
           <a href={resume} className="ml-auto mr-4" download="resume.pdf">
             <Download /> Resume

@@ -1,7 +1,9 @@
-import { useState, useCallback, lazy, Suspense, useEffect } from "react";
+import { About } from "./components/About";
+import { Projects } from "./components/Projects";
+import { useDetail } from "./hooks/useDetail";
+import { useState, lazy, Suspense } from "react";
 import { MessagesSquare } from "lucide-react";
 import { useTheme } from "./hooks/useTheme";
-import { useReducedMotion } from "./hooks/useReducedMotion";
 import { useActiveNodes } from "./hooks/useActiveNodes";
 import { NetworkCanvas } from "./components/NetworkCanvas";
 import { TopBar } from "./components/TopBar";
@@ -9,34 +11,14 @@ import { Hero } from "./components/Hero";
 import { ListView } from "./components/ListView";
 import { DetailPanel } from "./components/DetailPanel";
 import { QueryBar } from "./components/QueryBar";
-import { profile } from "./data/profile";
 const Chat = lazy(() => import("./components/ChatWidget"));
-const Train = lazy(() => import("./components/TrainMode"));
 export default function App() {
   const [list, toggle] = useState(false),
-    [selected, open] = useState<string | null>(null),
+    { selected, open, close } = useDetail(),
     [query, set] = useState(""),
-    [chat, show] = useState(false),
-    [mode, train] = useState<"idle" | "running" | "done">("idle");
-  const theme = useTheme(),
-    reduced = useReducedMotion();
-  const { active, projects, experiences } = useActiveNodes(query);
-  useEffect(() => {
-    function pause() {
-      if (document.hidden) train("idle");
-    }
-    document.addEventListener("visibilitychange", pause);
-    return () => document.removeEventListener("visibilitychange", pause);
-  }, []);
-  const finish = useCallback(() => train("done"), []);
-  useEffect(() => {
-    if (mode !== "done") return;
-    const id = setTimeout(() => train("idle"), 3000);
-    return () => clearTimeout(id);
-  }, [mode]);
-  useEffect(() => {
-    if (mode === "running" && reduced) finish();
-  }, [mode, reduced, finish]);
+    [chat, show] = useState(false);
+  const theme = useTheme();
+  const { active, projects, experiences, results } = useActiveNodes(query);
   function closeChat() {
     show(false);
     requestAnimationFrame(() =>
@@ -50,41 +32,39 @@ export default function App() {
         list={list}
         toggle={() => {
           toggle(!list);
-          train("idle");
+          show(false);
+          history.replaceState(null, "", location.href.split("#")[0]);
+
           window.scrollTo(0, 0);
         }}
-        running={mode === "running"}
-        train={() => train(mode === "running" || reduced ? "done" : "running")}
       />
       {list ? (
         <ListView />
       ) : (
-        <main className="wrap">
-          <div className="intro">
-            <Hero />
-            <QueryBar
-              value={query}
-              set={set}
-              count={projects.length}
-              experiences={experiences}
-            />
-          </div>
-          <NetworkCanvas
-            open={open}
-            active={active}
-            selected={selected}
-            training={mode === "running"}
-          />
+        <main className="wrap home">
+          <Hero covered={!!selected} theme={theme.theme} />
+          <Projects open={open} />
+          <section id="network" className="chapter explore">
+            <div className="eyebrow">02 / Interactive network</div>
+            <div className="exploreHead">
+              <h2>Explore the map</h2>
+              <QueryBar
+                value={query}
+                open={open}
+                results={results}
+                set={set}
+                count={projects.length}
+                experiences={experiences}
+              />
+            </div>
+            <NetworkCanvas
+              open={open}
+              active={active}
+              selected={selected}
+            />{" "}
+          </section>
+          <About />
         </main>
-      )}
-      <footer className="wrap">Last updated · {profile.updated}</footer>
-      <Suspense fallback={null}>
-        {mode === "running" && <Train finish={finish} />}
-      </Suspense>
-      {mode === "done" && (
-        <div role="status" className="trainingBox">
-          Model converged · Demo complete
-        </div>
       )}
       {chat ? (
         <Suspense fallback={<span>Loading…</span>}>
@@ -113,9 +93,7 @@ export default function App() {
           <span>Ask my portfolio</span>
         </button>
       )}
-      {selected && (
-        <DetailPanel id={selected} open={open} close={() => open(null)} />
-      )}
+      {selected && <DetailPanel id={selected} open={open} close={close} />}
     </div>
   );
 }

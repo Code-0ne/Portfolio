@@ -10,7 +10,7 @@ export function useKeyboardNav(id: string, open: (id: string) => void) {
   useEffect(() => {
     const el = dialog.current!;
     el.scrollTop = 0;
-    el.querySelector("button")?.focus();
+    el.querySelector("button")?.focus({ preventScroll: true });
   }, [id]);
   function key(e: React.KeyboardEvent) {
     const el = dialog.current!,

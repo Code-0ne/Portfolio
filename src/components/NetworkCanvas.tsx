@@ -9,12 +9,12 @@ import { useReducedMotion } from "../hooks/useReducedMotion";
 export function NetworkCanvas({
   open,
   active,
-  training,
+
   selected,
 }: {
   open: Open;
   active: Set<string> | null;
-  training: boolean;
+
   selected: string | null;
 }) {
   const ref = useRef<HTMLDivElement>(null),
@@ -47,11 +47,7 @@ export function NetworkCanvas({
     ? new Set([focus, ...graph.neighbors.get(focus)!])
     : active;
   return (
-    <section
-      id="network"
-      aria-label="Interactive network"
-      className={training ? "training" : ""}
-    >
+    <section id="graph" aria-label="Interactive network">
       <div
         ref={ref}
         className={vertical ? "map vertical" : "map horizontal"}
@@ -72,9 +68,7 @@ export function NetworkCanvas({
                     layer={graph.byId.get(from)!.layer}
                     d={curve(points.get(from)!, points.get(to)!, vertical)}
                     lit={lit}
-                    signal={
-                      !reduced && (lit === true || i % 5 === 1 || training)
-                    }
+                    signal={!reduced && (lit === true || i % 5 === 1)}
                   />
                 );
               })}

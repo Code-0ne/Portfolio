@@ -20,7 +20,13 @@ Open the URL printed by Vite. In PowerShell use npm.cmd if script execution is r
 
 ## Exploring the network
 
-Tab to a node and press Enter or Space. In the dialog, Left and Right follow the first incoming or outgoing edge. Up and Down select a related chip. Enter follows it. Escape closes the panel. List view provides a linear alternative. Search matches tools, project text, skill groups and aliases. Train is a short simulation with no actual optimization or personal data processing.
+Use View projects for a quick summary. Search by technology, project or subject. Enter opens the first result, and Escape clears search. Each open panel has a direct URL such as #node-agroscan. Use Back to close it.
+
+Tab to a node and press Enter or Space. In the dialog, Left and Right follow the first incoming or outgoing edge. Up and Down select a related chip. Enter follows it. Escape closes the panel. List view provides a linear alternative. Search matches tools, project text, skill groups and aliases. The rotating artwork is drawn locally from 3D curves. Drag it or use the arrow keys to turn it, switch forms with the previous and next controls, or pause rotation. Reduced motion disables automatic rotation.
+
+## Guestbook
+
+The form opens an email draft. Visitors send it from their email app. Review submissions and add approved public notes as { name, message } entries in src/data/guestbook.ts, then rebuild. Never include sender addresses. No backend is required.
 
 ## Graph and data
 
@@ -38,10 +44,10 @@ For an optional model-backed version, implement a server endpoint that retrieves
 
 ## CV checklist
 
-- [x] Name, role, college, email, GitHub, LinkedIn, three projects, skill relationships, course topics and four certificate links populated.
+- [x] Name, role, college, email, GitHub, LinkedIn, four projects, skill relationships, course topics and four certificate links populated.
 - [x] Original CV in public/resume.pdf. Review the phone number before publishing.
-- [ ] Optional additions include competitive programming links, dates, CGPA, project metrics, demo and repository URLs. Update profile.updated after changes.
-- [ ] Verify inferred skill groupings before publication. The two experience entries describe project work. No internships, availability, coding duration or hackathon counts are assumed.
+- [ ] Optional additions include competitive programming links, dates, CGPA, project metrics, demo and repository URLs.
+- [ ] Verify inferred skill groupings before publication. The experience entries describe project work. No internships, availability, coding duration or hackathon counts are assumed.
 - [ ] A photo is optional. The graph uses initials.
 
 ## Deploy to Vercel

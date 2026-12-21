@@ -5,6 +5,7 @@ export const categories = [
   "Hackathon",
 ] as const;
 export interface Project {
+  screenshot?: string;
   shortTitle?: string;
   skillIds: string[];
   experienceId?: string;
@@ -26,8 +27,9 @@ export interface Project {
 export const projects: Project[] = [
   {
     category: "Full-stack",
-    year: null,
+    year: 2026,
     id: "agroscan",
+    screenshot: "./screenshots/agroscan.jpg",
     skillIds: ["lang", "ml", "web", "tools"],
     experienceId: "applied",
     keywords: [
@@ -39,66 +41,99 @@ export const projects: Project[] = [
     title: "AgroScan",
     tagline: "Crop disease detection from leaf photos",
     description:
-      "A responsive web app that connects a leaf photo to a disease prediction.",
+      "AgroScan pairs leaf photo analysis with treatment guidance and a local weather forecast.",
     problem:
-      "A disease label alone gives a grower little guidance on what to do next.",
+      "A blurry photo or a picture of something other than a leaf can produce a misleading prediction.",
     approach:
-      "I fine-tuned MobileNetV2 and connected a FastAPI inference service to a React interface.",
+      "The FastAPI service checks the image for foliage before running MobileNetV2 trained on PlantVillage. The React interface asks for another photo when confidence is low.",
     stack: [
       "Python",
       "PyTorch",
+      "React",
       "MobileNetV2",
       "FastAPI",
-      "React",
       "Hugging Face",
+      "Open-Meteo",
     ],
-    role: "Model training, API integration and frontend development",
+    role: "I integrated image classification with the web interface, treatment lookup and weather guidance.",
     outcome:
-      "The app returns a prediction alongside treatment recommendations and weather insights.",
+      "The model covers 38 healthy and diseased leaf classes. The app uses a three-day Open-Meteo forecast to inform its advice.",
     demoUrl: "",
-    repoUrl: "",
+    repoUrl: "https://github.com/Code-0ne/AgroScan",
   },
   {
     category: "ML & Data",
-    year: null,
+    year: 2026,
     id: "cognihire",
-    skillIds: ["lang", "ml", "web", "db", "tools", "cs"],
+    screenshot: "./screenshots/cognihire.png",
+    skillIds: ["lang", "ml", "db", "tools", "cs"],
     experienceId: "applied",
-    keywords: ["machine learning", "NLP", "backend", "embeddings"],
+    keywords: ["machine learning", "NLP", "embeddings", "Redrob", "desktop"],
     title: "CogniHire",
     tagline: "Candidate ranking with semantic search",
-    description: "A talent discovery engine designed for offline inference.",
+    description:
+      "A desktop candidate search tool built with Rwitabrato Hanpal for the Redrob Intelligent Candidate Discovery Challenge.",
     problem:
-      "Candidate ranking needed to run without a GPU or an online inference service.",
+      "Keyword filters miss candidates who describe relevant work in different terms. The challenge also required offline ranking on a CPU.",
     approach:
-      "I built a multi-stage pipeline with sentence embeddings and FAISS vector search, then packaged it in Docker.",
-    stack: ["Python", "FastAPI", "FAISS", "Sentence Transformers", "Docker"],
-    role: "Ranking pipeline, CPU optimization and packaging",
+      "Sentence Transformers and FAISS retrieve similar profiles. Career history and job requirements help narrow the list before a cross-encoder reranks candidates.",
+    stack: [
+      "Python",
+      "FAISS",
+      "Sentence Transformers",
+      "CustomTkinter",
+      "Docker",
+    ],
+    role: "I improved experience parsing, ranking explanations and the desktop dashboard.",
     outcome:
-      "The ranking system runs offline on CPU and can be deployed from a container.",
+      "Users can import candidate profiles, inspect the reasoning behind rankings and export the top 100 matches as a CSV.",
     demoUrl: "",
-    repoUrl: "",
+    repoUrl: "https://github.com/Code-0ne/CogniHire",
   },
   {
-    category: "Systems & DSA",
-    year: null,
-    id: "dns",
-    shortTitle: "DNS Assessment",
-    skillIds: ["lang", "tools", "cs"],
-    experienceId: "security",
-    keywords: ["cybersecurity"],
-    title: "Authorised DNS Resolver Exposure Assessment",
-    tagline: "Security checks for DNS infrastructure",
+    id: "admissions",
+    screenshot: "./screenshots/admissions.jpg",
+    category: "Full-stack",
+    year: 2026,
+    title: "IEM Admission Portal",
+    tagline: "Application reviews and field-level corrections",
     description:
-      "A Python assessment tool for authorised reviews of resolver configurations.",
-    problem: "Publicly exposed resolvers can allow unintended access.",
+      "A shared admissions system where applicants submit documents and administrators review their applications.",
+    problem:
+      "When a reviewer requests a correction, applicants need to know exactly which fields to revisit.",
     approach:
-      "I automated checks for open recursion, unauthorised access and potential amplification risks.",
-    stack: ["Python", "DNS", "Networking", "Linux", "Scapy"],
-    role: "Security assessment tooling and automated checks",
+      "Reviewers select sections and fields, then add a comment. React highlights those fields for resubmission. The Express API uses Supabase for authentication and MongoDB for uploaded documents.",
+    role: "I designed and built the entire admission portal, from the React forms applicants fill out to the dashboard administrators use to review them. I built separate sign-in flows, added password recovery and connected the Express API to Supabase for authentication and MongoDB for document storage.\n\nI also built the correction process on both sides. A reviewer can flag individual fields and explain what needs to change. When the applicant signs back in, the form highlights those fields and lets them resubmit. I configured deployment routing so the interface and API run together on Vercel.",
     outcome:
-      "The tool identifies exposed resolvers and flags configuration issues for review.",
-    demoUrl: "",
-    repoUrl: "",
+      "Applicants can correct specific entries and resubmit the form. The payment flow generates a simulated receipt only.",
+    stack: ["React", "Express", "Supabase", "MongoDB", "Vite", "Node.js"],
+    experienceId: "portal",
+    keywords: ["admissions", "web", "backend", "forms", "authentication"],
+    skillIds: ["web", "db", "tools"],
+    demoUrl: "https://iem-admission-portal-delta.vercel.app",
+    repoUrl: "https://github.com/Code-0ne/IEM_Admission_Portal",
+  },
+  {
+    category: "Hackathon",
+    year: 2026,
+    id: "briefready",
+    screenshot: "./screenshots/briefready.png",
+    title: "BriefReady",
+    tagline: "From client messages to a project brief",
+    skillIds: ["lang", "web", "tools"],
+    experienceId: "frontend",
+    keywords: ["scope", "freelance", "web", "client requests"],
+    description:
+      "BriefReady helps freelancers turn a rough client request into a brief they can review together before agreeing on a price.",
+    problem:
+      "A client asks for online booking. Do they want a form that sends an email, or a calendar that reserves a slot in real time? The answer changes the estimate.",
+    approach:
+      "The review screen pairs each requirement with the original wording. A Scope Fork shows two possible interpretations side by side so the freelancer can ask a specific question before committing to either.",
+    stack: ["Next.js", "TypeScript", "React"],
+    role: "I owned the frontend on our two-person team. I built the flow from pasting a request to reviewing decisions and editing the final brief.\n\nI designed the review cards to keep the source text visible while people compare options. I also worked on mobile layouts, keyboard navigation and the export controls.",
+    outcome:
+      "Freelancers can share a brief that separates agreed work from open questions. The clinic example lets visitors try the whole process offline without an account.",
+    demoUrl: "https://briefready-olive-tau.vercel.app",
+    repoUrl: "https://github.com/GhostisLive/BriefReady",
   },
 ];

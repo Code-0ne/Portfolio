@@ -1,8 +1,8 @@
 import { it, expect } from "vitest";
 import { answerQuestion } from "./answerQuestion";
-it("returns the three Python projects", () =>
+it("returns the two Python projects", () =>
   expect(answerQuestion("What projects use Python?").ids).toEqual(
-    expect.arrayContaining(["agroscan", "cognihire", "dns"]),
+    expect.arrayContaining(["agroscan", "cognihire"]),
   ));
 it("identifies NLP", () =>
   expect(answerQuestion("NLP").ids).toContain("cognihire"));

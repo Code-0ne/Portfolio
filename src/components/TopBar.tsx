@@ -1,4 +1,5 @@
-import { List, Network, Download, Sun, Activity } from "lucide-react";
+import { List, Network, Download, Sun, Menu, X } from "lucide-react";
+import { useState } from "react";
 import { themes, type Theme } from "../themes";
 import { resume } from "../data/profile";
 export function TopBar({
@@ -6,38 +7,69 @@ export function TopBar({
   toggle,
   theme,
   change,
-  train,
-  running,
 }: {
   list: boolean;
   toggle: () => void;
   theme: Theme;
   change: (t: Theme) => void;
-  train: () => void;
-  running: boolean;
 }) {
+  const [expanded, set] = useState(false);
   return (
-    <header>
-      <div className="wrap flex items-center">
-        <a className="brand" href="#top" aria-label="Neural Map home">
+    <header
+      onKeyDown={(e) => {
+        if (e.key === "Escape") set(false);
+      }}
+    >
+      <div className="wrap mast">
+        <a
+          className="brand"
+          href="#top"
+          aria-label="AG. Anushka Ghosh home"
+          onClick={() => set(false)}
+        >
           <img
-            width="36"
-            height="36"
-            alt=""
             src={import.meta.env.BASE_URL + "favicon.svg"}
+            width="34"
+            height="34"
+            alt=""
           />
-          <span>Neural Map</span>
+          AG<span>.</span>
         </a>
-        <nav className="ml-auto flex items-center">
-          {!list && (
-            <button onClick={train}>
-              <Activity />
-              {running ? "Skip" : "Train"}
-            </button>
-          )}
-          <button onClick={toggle}>
+        <nav
+          id="links"
+          aria-label="Portfolio sections"
+          className={expanded ? "expanded" : ""}
+        >
+          {(list
+            ? [
+                "About",
+                "Skills",
+                "Projects",
+                "Experience",
+                "Education",
+                "Contact",
+              ]
+            : ["Projects", "Network", "About", "Contact"]
+          ).map((label) => (
+            <a
+              key={label}
+              onClick={() => set(false)}
+              href={"#" + label.toLowerCase()}
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+        <div className="controls">
+          <button
+            aria-label={list ? "Map view" : "List view"}
+            onClick={() => {
+              set(false);
+              toggle();
+            }}
+          >
             {list ? <Network /> : <List />}
-            {list ? "Map view" : "List view"}
+            <span>{list ? "Map view" : "List view"}</span>
           </button>
           <label className="theme" title={theme}>
             <Sun />
@@ -51,11 +83,20 @@ export function TopBar({
               ))}
             </select>
           </label>
-          <a className="primary" href={resume} download="resume.pdf">
+          <a href={resume} download="resume.pdf">
             <Download />
             Resume
           </a>
-        </nav>
+          <button
+            className="hamburger"
+            aria-expanded={expanded}
+            aria-controls="links"
+            aria-label="Navigation"
+            onClick={() => set(!expanded)}
+          >
+            {expanded ? <X /> : <Menu />}
+          </button>
+        </div>
       </div>
     </header>
   );

@@ -9,11 +9,11 @@ export const profile = {
   shortCollege: "IEM Kolkata",
   period: "July 2024 – present",
   school: "Vivekananda Mission School, Joka · ICSE 2022 · ISC 2024",
-  bio: "I build machine learning applications and explore cybersecurity, from diagnosing crop diseases to assessing DNS infrastructure.",
+  bio: "I build full-stack apps and experiment with machine learning, from matching people to jobs to spotting disease in a single leaf.",
   spoken: "English, Bengali, Hindi",
   cgpa: "",
   photo: "",
-  updated: "2026-12-21",
+  community: "Outside of coding, I enjoy photography and video editing.",
   role: "B.Tech CSE Student",
   links: {
     Email: "mailto:anushkaatanu20@gmail.com",
@@ -24,6 +24,14 @@ export const profile = {
     Codeforces: "",
   },
   certificates: [
+    [
+      "HackerRank Python (Basic)",
+      "https://www.hackerrank.com/certificates/6c1249a2274b",
+    ],
+    [
+      "HackerRank SQL (Basic)",
+      "https://www.hackerrank.com/certificates/7ebe313a1dc9",
+    ],
     [
       "Google Advanced Data Analytics",
       "https://coursera.org/share/108bd6c7c185cf70f77c2711606ee1ed",
@@ -43,3 +51,4 @@ export const profile = {
   ],
 };
 export const resume = import.meta.env.BASE_URL + "resume.pdf";
+

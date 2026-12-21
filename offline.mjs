@@ -31,6 +31,12 @@ let html = asset("index.html")
   );
 for (const [file, type] of [
   ["favicon.svg", "image/svg+xml"],
+  ...fs
+    .readdirSync("public/screenshots")
+    .map((name) => [
+      "screenshots/" + name,
+      name.endsWith(".png") ? "image/png" : "image/jpeg",
+    ]),
   ["resume.pdf", "application/pdf"],
 ])
   html = html.replaceAll("./" + file, data("public/" + file, type));

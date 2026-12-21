@@ -34,3 +34,22 @@ it("counts linked experiences only once", () =>
         .filter(Boolean),
     ).size,
   ));
+it("separates direct matches from graph neighbors", () => {
+  const result = activate("React");
+  expect(result.results.map((n) => n.id)).toEqual([
+    "agroscan",
+    "admissions",
+    "briefready",
+    "web",
+  ]);
+  expect(result.active?.has("lang")).toBe(true);
+});
+it("supports multiword searches and empty states", () => {
+  expect(activate("Python projects").projects.length).toBe(2);
+  expect(activate("  ").active).toBeNull();
+  expect(activate("xyzzy").results).toHaveLength(0);
+});
+it("finds education and frontend work", () => {
+  expect(activate("IEM").results.map((n) => n.id)).toContain("degree");
+  expect(activate("TypeScript").projects.map((p) => p.id)).toContain("briefready");
+});

@@ -1,30 +1,47 @@
-import { profile as p, resume } from "../data/profile";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
-export function Hero() {
+import { ArrowDownRight, ArrowUpRight, Network } from "lucide-react";
+import { profile } from "../data/profile";
+import type { Theme } from "../themes";
+import { Sculpture } from "./Sculpture";
+export function Hero({
+  theme,
+
+  covered,
+}: {
+  theme: Theme;
+
+  covered: boolean;
+}) {
+  const [first, ...last] = profile.name.split(" ");
   return (
-    <div className="hero">
-      <h1>
-        {p.name}
-        <span>.</span>
-      </h1>
-      <p>
-        {p.year.replace(" ", "-")} B.Tech CSE student <b>·</b> {p.shortCollege}
-      </p>
-      <div className="flex gap-5">
-        <a
-          href="#network"
-          onClick={() =>
-            document
-              .querySelector<HTMLButtonElement>('[data-node="me"]')
-              ?.focus({ preventScroll: true })
-          }
-        >
-          Explore network <ArrowDown />
-        </a>
-        <a download="resume.pdf" href={resume}>
-          Resume <ArrowUpRight />
-        </a>
+    <section className="stage" aria-label="Introduction">
+      <div className="lead">
+        <div className="eyebrow">
+          <i /> {profile.year.replace(" ", "-")} CSE student ·{" "}
+          {profile.shortCollege}
+        </div>
+        <h1>
+          {first}
+          <br />
+          <span>{last.join(" ")}</span>
+        </h1>
+        <p>{profile.bio}</p>
+        <div className="launch">
+          <a className="primary" href="#projects">
+            View projects <ArrowDownRight />
+          </a>
+          <a className="mapLink" href="#network">
+            <Network /> Skills map
+          </a>
+        </div>
+        <div className="social">
+          {(["GitHub", "LinkedIn", "Email"] as const).map((n) => (
+            <a key={n} href={profile.links[n]}>
+              {n} <ArrowUpRight />
+            </a>
+          ))}
+        </div>
       </div>
-    </div>
+      <Sculpture theme={theme} covered={covered} />
+    </section>
   );
 }

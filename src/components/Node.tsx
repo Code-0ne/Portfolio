@@ -7,7 +7,6 @@ import {
   Cpu,
   Leaf,
   Users,
-  ShieldCheck,
   GraduationCap,
   Mail,
   FileText,
@@ -27,12 +26,12 @@ const icons: Record<string, typeof Link> = {
   cs: Cpu,
   agroscan: Leaf,
   cognihire: Users,
-  dns: ShieldCheck,
+  briefready: FileText,
   degree: GraduationCap,
   email: Mail,
   resume: FileText,
   applied: Network,
-  security: ShieldCheck,
+  frontend: Monitor,
 };
 export type Open = (id: string) => void;
 export function Node({

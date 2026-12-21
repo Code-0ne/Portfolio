@@ -12,6 +12,7 @@ export const suggestions = [
 ];
 export function answerQuestion(query: string): { text: string; ids: string[] } {
   const q = query.trim().toLowerCase();
+
   if (/internship|available|availability|open to|hiring/.test(q))
     return {
       text: "Availability isn’t listed. Please email Anushka to ask.",
