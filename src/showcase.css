@@ -825,4 +825,519 @@ dialog.lab {
     grid-template-columns: minmax(0, 1fr);
   }
 }
-.certificate svg {display:inline-block;flex-shrink:0;}
+.certificate svg {
+  display: inline-block;
+  flex-shrink: 0;
+}
+.sculpture canvas {
+  cursor: zoom-in;
+}
+.sculpture .zoomSphere,
+.backSphere {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: auto;
+  white-space: nowrap;
+  padding: 0 15px;
+  height: 40px;
+  border-radius: 24px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  font: 500 13px system-ui;
+  color: var(--text);
+}
+.sculpture .zoomSphere svg,
+.backSphere svg {
+  width: 16px;
+  color: var(--one);
+}
+.mapBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.mapBar .eyebrow {
+  margin: 0;
+}
+.backSphere:hover,
+.sculpture .zoomSphere:hover {
+  border-color: var(--one);
+  color: var(--one);
+}
+@media (max-width: 520px) {
+  .sculpture figcaption {
+    left: 50%;
+  }
+}
+dialog.journey {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  padding: 0;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  border: none;
+  overscroll-behavior: none;
+}
+.journey::backdrop {
+  background: transparent;
+}
+.sculpture .journey canvas {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mask-image: none;
+  touch-action: none;
+  cursor: ns-resize;
+}
+.scrub {
+  position: absolute;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(460px, 94vw);
+  text-align: center;
+  font: 12px var(--mono);
+}
+.scrub span {
+  display: inline-block;
+  background: var(--bg);
+  padding: 4px 10px;
+  border-radius: 14px;
+  color: var(--sub);
+}
+.scrub div {
+  display: flex;
+  align-items: center;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 32px;
+  margin-top: 8px;
+}
+.scrub input {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--one);
+  cursor: ew-resize;
+}
+.scrub button {
+  padding: 16px;
+  color: var(--one);
+}
+.home .stage {
+  display: block;
+  padding: 0;
+  min-height: 0;
+}
+.stage .lead {
+  padding: clamp(34px, 6vh, 80px) 0 22px;
+  text-align: center;
+  margin: auto;
+  width: 100%;
+}
+.stage .lead :is(.eyebrow, .social, .launch) {
+  justify-content: center;
+}
+.stage .lead h1 {
+  font-size: clamp(58px, 10vw, 146px);
+  margin: 22px auto;
+}
+.stage .lead p {
+  max-width: 640px;
+  margin: auto;
+}
+.stage .launch {
+  margin: 24px auto 18px;
+}
+.storyTrack {
+  position: relative;
+  scroll-margin-top: 80px;
+  height: 440svh;
+}
+.storyTrack .sculpture {
+  position: sticky;
+  inset: 80px auto auto;
+  width: 100%;
+  height: calc(100svh - 80px);
+  min-height: 400px;
+  margin: 0;
+  isolation: isolate;
+  --fade: 1;
+  --reveal: 0;
+}
+.storyTrack .sculpture > canvas {
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 10%,
+    #000 90%,
+    transparent
+  );
+}
+.storyTop,
+.storyCopy,
+.unfold,
+.storyImage,
+.storyPin,
+.reveal {
+  position: absolute;
+}
+.storyTop {
+  top: 4%;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.storyTop span,
+.unfold {
+  font: 12px var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--one);
+}
+.storyTop a,
+.storyCopy button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.storyTop a {
+  font-size: 14px;
+  padding: 10px;
+}
+.unfold {
+  bottom: 13%;
+  padding: 12px 16px;
+  border-radius: 32px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  opacity: var(--fade);
+}
+.unfold[aria-hidden="true"] {
+  visibility: hidden;
+}
+.reveal {
+  inset: 0;
+  opacity: var(--reveal);
+  pointer-events: none;
+}
+.reveal button {
+  pointer-events: auto;
+}
+.storyImage {
+  left: 50%;
+  top: 29%;
+  height: min(36%, 42vw);
+  aspect-ratio: 1.78;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  transform: translate(-50%, -50%) scale(calc(0.8 + var(--focus) * 0.2));
+  box-shadow: 0 0 55px #6396ff2e;
+  opacity: var(--focus);
+}
+.storyImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+.storyPin {
+  right: 1%;
+  top: calc(40% + var(--slot) * 44px);
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  font: 12px var(--mono);
+  color: var(--sub);
+}
+.storyPin i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 4px var(--bg);
+}
+.storyPin[aria-current],
+.storyPin:hover {
+  color: var(--accent);
+}
+.storyPin[aria-current] i {
+  box-shadow:
+    0 0 0 4px var(--bg),
+    0 0 0 5px currentColor,
+    0 0 19px currentColor;
+}
+.storyPin span {
+  background: var(--bg);
+  border-radius: 6px;
+  padding: 4px;
+}
+.storyCopy {
+  top: 66%;
+  text-align: center;
+  width: 100%;
+  opacity: var(--focus);
+}
+.storyCopy button {
+  font-size: clamp(28px, min(5vw, 6svh), 68px);
+  font-weight: 650;
+  letter-spacing: -0.055em;
+  line-height: 1.12;
+}
+.storyCopy svg,
+.storyTop svg {
+  color: var(--one);
+}
+.storyCopy p {
+  font-size: clamp(14px, 1.5vw, 20px);
+  color: var(--sub);
+  margin: 10px auto;
+  line-height: 1.4;
+}
+.storyTrack figcaption {
+  bottom: 3%;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  align-items: center;
+}
+.storyTrack figcaption button:disabled {
+  opacity: 0.35;
+}
+@media (max-width: 760px) {
+  .storyTrack .sculpture {
+    top: 64px;
+    height: calc(100svh - 64px);
+  }
+  .storyTrack {
+    scroll-margin-top: 64px;
+  }
+  .storyPin span {
+    font-size: 10px;
+  }
+  .storyImage {
+    height: min(34%, 47vw);
+    top: 32%;
+  }
+  .storyCopy {
+    top: 68%;
+  }
+  .storyCopy p {
+    max-width: 310px;
+  }
+  .stage .lead .eyebrow {
+    letter-spacing: 0.05em;
+  }
+}
+@media (max-height: 580px) {
+  .storyCopy p,
+  .storyPin span {
+    display: none;
+  }
+  .storyCopy {
+    top: 67%;
+  }
+  .storyTop {
+    top: 0;
+  }
+  .storyImage {
+    height: 32%;
+    top: 29%;
+  }
+}
+.storyTrack .sculpture {
+  overflow: clip;
+}
+.storyTrack .storyImage {
+  left: 45%;
+  top: 38%;
+  height: min(42%, 32vw);
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--accent) 58%, var(--border));
+  box-shadow:
+    0 0 56px color-mix(in srgb, var(--accent) 23%, transparent),
+    0 22px 55px #0005;
+  transform: translate(-50%, -50%) perspective(1100px)
+    translate3d(
+      calc(var(--turn) * -95%),
+      calc(var(--depth) * -12%),
+      calc(var(--turn) * 900px)
+    )
+    rotateY(calc(-6deg + var(--turn) * 70deg)) rotateX(3deg);
+  filter: none;
+}
+.storyCopy {
+  top: auto;
+  bottom: 12%;
+  text-align: left;
+  left: 3%;
+  width: 90%;
+  transform: translateY(calc(var(--turn) * -45px));
+}
+.storyCopy small {
+  display: block;
+  color: var(--accent);
+  font: 12px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 10px;
+}
+.storyCopy button {
+  font-size: clamp(30px, min(5.4vw, 7svh), 76px);
+}
+.storyCopy p {
+  margin-left: 0;
+}
+.storyCopy svg {
+  color: var(--accent);
+}
+.storyTrack .storyPin[aria-current] span {
+  color: var(--accent);
+}
+.storyTrack .storyPin:focus-visible {
+  outline-offset: 0;
+}
+@media (max-width: 760px) {
+  .storyTrack .storyImage {
+    left: 50%;
+    top: 37%;
+    height: min(34%, 43vw);
+  }
+  .storyPin {
+    top: 65%;
+    right: auto;
+    left: calc(50% + var(--slot) * 48px);
+    width: 44px;
+    justify-content: center;
+    transform: translate(-50%, -50%);
+  }
+  .storyPin span {
+    display: none;
+  }
+  .storyCopy {
+    bottom: auto;
+    top: 71%;
+    left: 0;
+    text-align: center;
+    width: 100%;
+  }
+  .storyCopy p {
+    margin-inline: auto;
+  }
+  .storyCopy button {
+    font-size: clamp(24px, 6.6vw, 38px);
+  }
+  .storyCopy small {
+    margin-bottom: 5px;
+    font-size: 10px;
+  }
+}
+@media (max-height: 580px) {
+  .storyCopy small {
+    display: none;
+  }
+  .storyTrack .storyImage {
+    height: 34%;
+  }
+  .storyCopy {
+    bottom: 16%;
+    top: auto;
+  }
+  .storyPin {
+    height: 32px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .storyTrack .storyImage {
+    transform: translate(-50%, -50%);
+  }
+}
+/* Let the project scene cover the masthead only while it passes over it. */
+.home .stage {
+  isolation: auto;
+}
+.home .storyTrack {
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  scroll-margin-top: 0;
+  z-index: 8;
+}
+.home .storyTrack .sculpture {
+  top: 0;
+  height: 100dvh;
+  min-height: 0;
+  background: var(--bg);
+}
+.home .storyTrack .sculpture > canvas {
+  mask-image: none;
+}
+.storyTop {
+  top: max(2%, env(safe-area-inset-top));
+  padding-inline: 3%;
+  z-index: 2;
+}
+.storyTop a {
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  border-radius: 30px;
+}
+.storyTrack .storyPin {
+  right: 3%;
+}
+.storyTrack .storyImage {
+  top: 40%;
+  height: min(46%, 32vw);
+  transform: translate(-50%, -50%) perspective(1050px)
+    translate3d(
+      calc(var(--turn) * -85%),
+      calc(var(--depth) * -18%),
+      calc(var(--turn) * 1350px)
+    )
+    rotateY(calc(-3deg + var(--turn) * 62deg));
+  will-change: transform, opacity;
+}
+.storyCopy {
+  left: 5%;
+  text-shadow:
+    0 2px 12px var(--bg),
+    0 2px 4px var(--bg);
+}
+.storyTrack figcaption {
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  border-radius: 30px;
+  padding: 5px 8px;
+}
+@media (max-width: 760px) {
+  .storyTrack .storyImage {
+    left: 50%;
+    height: min(39%, 50vw);
+  }
+  .storyTrack .storyPin {
+    right: auto;
+  }
+  .storyCopy {
+    left: 0;
+  }
+  .storyTop a {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .storyTrack .storyImage {
+    transform: translate(-50%, -50%);
+  }
+}

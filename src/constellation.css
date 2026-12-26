@@ -1,0 +1,612 @@
+.projectAnchor {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.home .wovenShot {
+  transform: translate(-50%, -50%) scale(var(--bloom));
+  clip-path: circle(calc(44% + 28% * var(--bloom)) at center);
+  will-change: transform, opacity;
+}
+.home .chapter {
+  border: 0;
+  position: relative;
+  font-family: "Instrument Sans", system-ui, sans-serif;
+}
+.home .chapter h2 {
+  font-weight: 530;
+  font-size: clamp(44px, 5.7vw, 92px);
+  letter-spacing: -0.055em;
+  margin: 18px 0 24px;
+}
+.home .sectionSignal,
+.linear .sectionSignal {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--sub);
+  font-size: 16px;
+}
+.sectionSignal:before {
+  content: "";
+  display: inline-block;
+  background: var(--one);
+  height: 7px;
+  width: 7px;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 5px color-mix(in srgb, var(--one) 12%, transparent),
+    0 0 19px var(--one);
+}
+.home .exploreHead {
+  align-items: start;
+  margin-bottom: 36px;
+}
+.home .exploreHead p,
+.home .about p,
+.home .guestbook p {
+  color: var(--sub);
+  line-height: 1.55;
+}
+.home .exploreHead p {
+  font-size: 19px;
+}
+.home .exploreHead h2 {
+  margin: 0 0 10px;
+}
+.home .mapBar {
+  margin-bottom: 24px;
+}
+.home .backSphere {
+  background: none;
+  border: 0;
+  font:
+    500 15px "Instrument Sans",
+    system-ui;
+}
+.home #graph {
+  border: 0;
+  background: transparent;
+  border-radius: 0;
+}
+.home .map {
+  background:
+    radial-gradient(
+      ellipse at 46% 55%,
+      color-mix(in srgb, var(--three) 12%, transparent),
+      transparent 67%
+    ),
+    radial-gradient(
+      ellipse at 20% 60%,
+      color-mix(in srgb, var(--one) 7%, transparent),
+      transparent 47%
+    );
+}
+.home .map .caption {
+  font-family: "Instrument Sans", system-ui;
+  font-weight: 550;
+  font-size: 14px;
+}
+.home .query .searchField,
+.home .quick button {
+  border-radius: 24px;
+}
+.home .quick button {
+  color: var(--sub);
+  background: transparent;
+}
+.home .quick button:hover {
+  color: var(--one);
+  border-color: var(--one);
+}
+.home .about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 8vw;
+  padding-bottom: 0;
+}
+.home .about h2 {
+  font-size: clamp(40px, 5vw, 84px);
+}
+.home .about h3 {
+  margin: 0 0 20px;
+  font-size: 26px;
+  font-weight: 520;
+  letter-spacing: -0.025em;
+}
+.home .about p {
+  font-size: clamp(17px, 1.55vw, 23px);
+}
+.home .about p:last-child {
+  color: var(--one);
+  font-size: 16px;
+}
+.home .about .certificate {
+  position: relative;
+  margin: 0 0 0 5px;
+  padding: 15px 0 15px 26px;
+  border: 0;
+  font-size: clamp(16px, 1.35vw, 21px);
+  gap: 8px;
+}
+.home .about .certificate:before {
+  position: absolute;
+  content: "";
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 1px;
+  background: var(--border);
+}
+.home .about .certificate:first-of-type:before {
+  top: 50%;
+  height: 50%;
+}
+.home .about .certificate:last-of-type:before {
+  height: 50%;
+}
+.home .about .certificate:after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: calc(50% - 4px);
+  width: 9px;
+  height: 9px;
+  background: var(--bg);
+  border: 1px solid var(--three);
+  border-radius: 50%;
+}
+.home .about .certificate:hover:after,
+.home .about .certificate:focus-visible:after {
+  background: var(--one);
+  box-shadow: 0 0 12px var(--one);
+}
+.home .about .certificate svg {
+  color: var(--sub);
+  flex-shrink: 0;
+}
+.home .reach {
+  text-align: center;
+  padding: 0 0 6vw;
+}
+.home .filament {
+  width: 100vw;
+  height: clamp(115px, 20vw, 310px);
+  margin-inline: calc(50% - 50vw);
+  display: block;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 14%,
+    #000 86%,
+    transparent
+  );
+}
+.pulseLine {
+  stroke-dasharray: 34 480;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pulseLine {
+    animation: transmit 6s linear infinite;
+  }
+  @keyframes transmit {
+    to {
+      stroke-dashoffset: -1028;
+    }
+  }
+}
+.home .reach h2 {
+  font-size: clamp(56px, 10vw, 158px);
+  margin: 0 auto 32px;
+}
+.home .reach .contacts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 25px;
+}
+.home .reach .contacts :is(a, button) {
+  background: none;
+  border: none;
+  border-radius: 0;
+  padding: 10px 0;
+  color: var(--text);
+  font:
+    500 17px "Instrument Sans",
+    system-ui;
+}
+.home .reach .contacts :is(a, button):hover,
+.home .reach .contacts svg {
+  color: var(--one);
+}
+.home .reach .contacts a:first-child {
+  font-size: clamp(20px, 2vw, 32px);
+  color: var(--one);
+}
+.home .guestbook {
+  border-top: 1px solid var(--border);
+  gap: 8vw;
+}
+.home .guestbook > div > p {
+  max-width: 34ch;
+  font-size: clamp(18px, 1.65vw, 23px);
+}
+.home .guestbook form {
+  padding: 0;
+  border: none;
+  background: transparent;
+  gap: 24px;
+}
+.home .guestbook form label {
+  font-weight: 500;
+  color: var(--sub);
+  font-size: 16px;
+}
+.home .guestbook form :is(input, textarea) {
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  border-radius: 0;
+  font-size: 19px;
+  padding: 10px 0;
+  color: var(--text);
+}
+.home .guestbook form :is(input, textarea):focus {
+  border-color: var(--one);
+}
+.home .guestbook form button {
+  font-size: 16px;
+}
+.home .guestbook:before,
+.home .about:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 20% 50%,
+    color-mix(in srgb, var(--two) 9%, transparent),
+    transparent 58%
+  );
+}
+.home .about,
+.home .guestbook {
+  isolation: isolate;
+}
+@media (max-width: 800px) {
+  .home .exploreHead,
+  .home .about,
+  .home .guestbook {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .home .chapter {
+    padding-top: 56px;
+  }
+  .home .reach {
+    padding-top: 0;
+    padding-bottom: 52px;
+  }
+  .home .reach .contacts {
+    gap: 5px 20px;
+  }
+  .home .reach .contacts a:first-child {
+    width: 100%;
+    justify-content: center;
+  }
+  .home .sectionSignal,
+  .home .backSphere {
+    font-size: 14px;
+  }
+  .home .backSphere {
+    padding: 0;
+  }
+  .home .exploreHead p {
+    font-size: 17px;
+  }
+  .home .about .certificate {
+    padding-left: 20px;
+  }
+}
+
+/* Keep the project shortcuts above the enlarged screenshot. */
+@media (min-aspect-ratio: 107/100) and (min-width: 560px) {
+  .home .storyTrack .sculpture .storyPin {
+    left: calc(50% + var(--slot) * min(21vw, 132px));
+    right: auto;
+    top: max(48px, 12%);
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .home .filament,
+    .home .about .credential,
+    .home .guestbook form {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+  }
+}
+@keyframes settle {
+  from {
+    opacity: 0.35;
+    translate: 0 22px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+.home .storyTrack {
+  mask-image: linear-gradient(
+    rgba(0, 0, 0, var(--cover, 0)),
+    black 68px,
+    black calc(100% - 36px),
+    transparent
+  );
+}
+
+.home #graph {
+  z-index: 2;
+  position: relative;
+}
+.home #graph,
+.map > svg {
+  overflow: visible;
+}
+.map > svg {
+  pointer-events: none;
+}
+.map .growing {
+  filter: drop-shadow(0 0 4px currentColor);
+}
+.map .node:not(:focus-visible) {
+  opacity: var(--born, 1);
+}
+.map .node.faded:not(:focus-visible) {
+  opacity: calc(var(--born, 1) * 0.54);
+}
+.map .node .orb {
+  scale: calc(0.38 + 0.62 * var(--born, 1));
+}
+.map .node .caption,
+.map .layer {
+  opacity: var(--born, 1);
+}
+.map .node[data-pending] {
+  pointer-events: none;
+}
+.map .orb {
+  position: relative;
+}
+.map .orb:after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  box-shadow: 0 0 24px 4px currentColor;
+  opacity: var(--spark, 0);
+  pointer-events: none;
+}
+.home .storyTrack .sculpture > canvas {
+  opacity: calc(1 - var(--recede, 0) * 0.96);
+}
+.home
+  .storyTrack
+  .sculpture.inMap
+  :is(.storyTop, figcaption, .reveal, .unfold) {
+  visibility: hidden;
+  pointer-events: none;
+}
+.home .orbitMap {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: var(--atlas, 0);
+  font-family: "Instrument Sans", sans-serif;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 25%,
+    color-mix(in srgb, var(--bg) 64%, transparent)
+  );
+}
+.home .orbitMap:not([inert]) {
+  pointer-events: auto;
+}
+.orbitMap .branchStage {
+  position: absolute;
+  inset: 13% 5% 6%;
+}
+.orbitMap #graph,
+.orbitMap .map {
+  height: 100%;
+  width: 100%;
+}
+.home .orbitMap .map {
+  background: none;
+}
+.home .orbitMap .mapBar,
+.home .orbitMap .exploreHead {
+  position: absolute;
+  top: 4%;
+  height: 48px;
+  left: 5%;
+  right: 5%;
+  margin: 0;
+  opacity: var(--mapUI, 0);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 4;
+}
+.home .orbitMap .sectionSignal {
+  font-size: clamp(20px, 2.1vw, 36px);
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.04em;
+}
+.home .orbitMap .exploreHead {
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  width: min(36vw, 465px);
+  z-index: 5;
+}
+.orbitMap .query {
+  width: 100%;
+  position: relative;
+}
+.orbitMap .query label {
+  position: absolute;
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+}
+.orbitMap .query .quick,
+.orbitMap .query [role="status"],
+.orbitMap .legend {
+  display: none;
+}
+.orbitMap .query .hits {
+  max-height: 45dvh;
+  overflow: auto;
+  position: absolute;
+  top: 100%;
+  width: 100%;
+  background: var(--panel);
+}
+.home .orbitMap .layer {
+  opacity: var(--mapUI, 0);
+}
+.orbitMap [data-node="briefready"] .orb {
+  box-shadow:
+    0 0 0 6px color-mix(in srgb, var(--four) 14%, transparent),
+    0 0 38px color-mix(in srgb, var(--four) 52%, transparent);
+  border-color: var(--four);
+}
+.home .orbitMap .caption {
+  opacity: var(--mapUI, 0);
+  background: transparent;
+  text-shadow:
+    0 1px 4px var(--bg),
+    0 0 6px var(--bg);
+  width: max-content;
+  max-width: 16vw;
+}
+.home .orbitMap [data-node="briefready"] .caption {
+  opacity: 1;
+}
+.home .orbitMap .vertical .layer {
+  display: none;
+}
+@media (max-width: 800px) {
+  .home .orbitMap .mapBar {
+    top: 1%;
+    height: 42px;
+  }
+  .home .orbitMap .exploreHead {
+    top: calc(1% + 45px);
+    width: 90%;
+    height: 42px;
+  }
+  .home .orbitMap .branchStage {
+    inset: calc(1% + 101px) 2% 5%;
+  }
+  .home .orbitMap .query .searchField {
+    height: 40px;
+  }
+  .home .orbitMap .map .node {
+    --d: clamp(30px, 5.7dvh, 46px);
+  }
+  .home .orbitMap .map .caption {
+    max-width: 23vw;
+    font-size: clamp(10px, 2.8vw, 13px);
+    white-space: normal;
+    width: 23vw;
+    line-height: 1.08;
+    top: 100%;
+    padding: 0;
+  }
+  .home .orbitMap .map .orb {
+    font-size: 15px;
+  }
+}
+@media (max-height: 570px) {
+  .home .orbitMap .map .node {
+    --d: 30px;
+    min-height: 30px;
+  }
+  .home .orbitMap .orb svg {
+    width: 17px;
+    height: 17px;
+  }
+  .home .orbitMap .map .caption {
+    font-size: 10px;
+    top: 100%;
+  }
+  .home .orbitMap .layer small {
+    display: none;
+  }
+  .home .orbitMap .mapBar,
+  .home .orbitMap .exploreHead {
+    top: 2%;
+    height: 36px;
+  }
+  .home .orbitMap .branchStage {
+    inset: 15% 4% 5%;
+  }
+  .home .orbitMap .exploreHead {
+    width: 34%;
+  }
+  .home .orbitMap .query .searchField {
+    height: 32px;
+  }
+}
+
+.orbitMap .query:focus-within .quick {
+  display: flex;
+  position: absolute;
+  top: 100%;
+  width: 100%;
+  background: var(--panel);
+  padding: 8px;
+  z-index: 2;
+}
+.orbitMap .query:has(.hits) .quick {
+  display: none;
+}
+.orbitMap .query:has(.hits:empty) [role="status"] {
+  display: block;
+  position: absolute;
+  background: var(--panel);
+  width: 100%;
+  padding: 12px;
+}
+.orbitMap .hits:empty {
+  display: none;
+}
+.home .storyTrack .sculpture .storyTop {
+  opacity: calc(1 - var(--atlas, 0));
+}
+.home .orbitMap .vertical .node .caption {
+  text-wrap: balance;
+}
+@media (max-height: 570px) and (orientation: landscape) {
+  .home .orbitMap .vertical .node {
+    min-width: 28px;
+    --d: 25px;
+    min-height: 25px;
+  }
+  .home .orbitMap .vertical .caption {
+    font-size: 9px;
+  }
+}

@@ -1,0 +1,118 @@
+.app .guestbook.chapter form.noteComposer {
+  display: grid;
+  gap: clamp(14px, 2.4dvh, 22px);
+  padding: clamp(20px, 3vw, 34px);
+  width: 100%;
+  max-width: 530px;
+  justify-self: center;
+  border: 1px solid color-mix(in srgb, var(--three) 32%, var(--border));
+  border-radius: 22px;
+  background: linear-gradient(
+    140deg,
+    color-mix(in srgb, var(--three) 8%, var(--panel)),
+    color-mix(in srgb, var(--panel) 94%, transparent) 60%
+  );
+  box-shadow:
+    0 20px 65px #02041125,
+    inset 0 1px #ffffff0d;
+}
+.app .guestbook form.noteComposer label {
+  display: grid;
+  gap: 8px;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 560;
+  line-height: 1.4;
+}
+.noteLabel {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.noteLabel span {
+  color: var(--sub);
+  font-size: 12px;
+  font-weight: 450;
+  font-variant-numeric: tabular-nums;
+}
+.app .guestbook form.noteComposer :is(input:not([hidden]), textarea) {
+  width: 100%;
+  min-width: 0;
+  background: var(--bg);
+  color: var(--text);
+  caret-color: var(--one);
+  font:
+    400 16px/1.45 "Instrument Sans",
+    system-ui,
+    sans-serif;
+  border: 1px solid color-mix(in srgb, var(--sub) 18%, var(--border));
+  border-radius: 11px;
+  padding: 12px 14px;
+  outline-offset: 2px;
+}
+.app .guestbook form.noteComposer textarea {
+  height: clamp(104px, 16dvh, 160px);
+  resize: vertical;
+}
+.app .guestbook form.noteComposer :is(input, textarea)::placeholder {
+  color: var(--sub);
+  opacity: 0.85;
+}
+.app .guestbook form.noteComposer :is(input, textarea):focus {
+  border-color: var(--one);
+  outline: 2px solid color-mix(in srgb, var(--one) 30%, transparent);
+}
+.app .guestbook form.noteComposer #noteReview {
+  margin: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: var(--sub);
+  font-size: 14px;
+  line-height: 1.45;
+}
+#noteReview svg {
+  flex: none;
+  color: var(--one);
+  margin-top: 2px;
+}
+.app .guestbook form.noteComposer button {
+  width: 100%;
+  border-radius: 11px;
+  padding: 13px;
+  justify-content: center;
+  color: var(--on);
+  font-weight: 650;
+  font-size: 16px;
+}
+.noteComposer button:hover {
+  filter: brightness(1.08);
+}
+.noteComposer [role="status"]:not(:empty) {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--text);
+}
+@media (max-width: 800px), (max-height: 680px) {
+  .app .guestbook.chapter form.noteComposer {
+    padding: 18px;
+    gap: 12px;
+    border-radius: 17px;
+  }
+  .app .guestbook form.noteComposer label {
+    gap: 5px;
+    font-size: 14px;
+  }
+  .app .guestbook form.noteComposer textarea {
+    height: 96px;
+  }
+  .app .guestbook form.noteComposer #noteReview {
+    font-size: 13px;
+  }
+}
+
+/* Only the active field needs a focus ring. */
+.app .guestbook form.noteComposer:focus-within,
+.app .guestbook .noteComposer label:focus-within {
+  outline: none;
+}

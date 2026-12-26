@@ -35,12 +35,14 @@ const icons: Record<string, typeof Link> = {
 };
 export type Open = (id: string) => void;
 export function Node({
+  traced,
   node: n,
   point,
   lit,
   open,
   highlight,
 }: {
+  traced: boolean;
   node: Vertex;
   point: Point;
   lit: boolean | null;
@@ -51,6 +53,7 @@ export function Node({
     icons[n.id] ?? (n.layer === 4 ? Link : n.layer === 3 ? Briefcase : Layers);
   return (
     <button
+      data-explored={traced || undefined}
       data-node={n.id}
       className={
         "node l" + n.layer + (lit === false ? " faded" : lit ? " active" : "")
@@ -63,7 +66,8 @@ export function Node({
         ", " +
         graph.neighbors.get(n.id)!.length +
         " connections" +
-        (lit ? " active" : "")
+        (lit ? " active" : "") +
+        (traced ? ", explored" : "")
       }
       aria-haspopup="dialog"
       onMouseEnter={() => highlight(n.id)}

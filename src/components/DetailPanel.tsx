@@ -1,3 +1,4 @@
+import { CaseStudy } from "./CaseStudy";
 import { Certificates } from "./Certificates";
 import { useEffect } from "react";
 import { useAnimate } from "framer-motion/mini";
@@ -24,35 +25,7 @@ export function Content({ id }: { id: string }) {
   const p = projects.find((p) => p.id === id),
     s = skills.find((s) => s.id === id),
     e = experience.find((e) => e.id === id);
-  if (p)
-    return (
-      <>
-        {p.screenshot && (
-          <img
-            className="projectShot"
-            src={p.screenshot}
-            alt={p.title + " interface"}
-            loading="lazy"
-          />
-        )}
-        <p>{p.description}</p>
-        {p.year && <p>{p.year}</p>}
-        <h3>Problem</h3>
-        <p>{p.problem}</p>
-        <h3>Approach</h3>
-        <p>{p.approach}</p>
-        <h3>Tech stack</h3>
-        <Tags items={p.stack} />
-        <h3>My role</h3>
-        {p.role.split("\n\n").map((text) => (
-          <p key={text}>{text}</p>
-        ))}
-        <h3>Outcome</h3>
-        <p>{p.outcome}</p>
-        {p.demoUrl && <a href={p.demoUrl}>Live demo ↗</a>}{" "}
-        {p.repoUrl && <a href={p.repoUrl}>View on GitHub ↗</a>}
-      </>
-    );
+  if (p) return <CaseStudy p={p} key={p.id} />;
   if (s) return <Tags items={s.items} />;
   if (e) return <p>{e.detail}</p>;
   if (id === "me")
@@ -131,6 +104,7 @@ export function DetailPanel({
   ];
   return (
     <dialog
+      className={node.layer === 2 ? "studyPanel" : undefined}
       ref={dialog}
       aria-labelledby="detail"
       onKeyDown={key}

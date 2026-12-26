@@ -5,34 +5,45 @@ import { ContactPanel } from "./ContactPanel";
 export function About() {
   return (
     <>
-      <section id="about" className="chapter about">
-        <div>
-          <div className="eyebrow">03 / About</div>
-          <h2>Behind the map</h2>
-          <p>
-            I’m a {profile.year.toLowerCase().replace(" ", "-")} computer
-            science student at the {profile.college}. I like working on the
-            pieces between a model and the person using it, from a leaf photo in
-            a web app to a search engine that runs offline.
-          </p>
-          <p>{profile.community}</p>
-          <p>
-            {profile.location} · {profile.spoken}
-          </p>
-        </div>
-        <div>
-          <div className="eyebrow">Certifications</div>
-          <Certificates />
-        </div>
-      </section>
-      <section id="contact" className="chapter reach">
-        <div className="eyebrow">04 / Contact</div>
-        <h2>
-          Get in touch<span>.</span>
-        </h2>
-        <ContactPanel />
-      </section>
-      <Guestbook />
+      <div className="afterRoute">
+        <canvas aria-hidden="true" />
+        <section className="chapter about">
+          <div>
+            <span className="sectionSignal">About me</span>
+            <h2>Anushka Ghosh</h2>
+            <p>
+              I’m a {profile.year.toLowerCase().replace(" ", "-")} computer
+              science student at the {profile.college}. I’m interested in how
+              people use machine learning, from a farmer checking a leaf photo
+              to a recruiter exploring search results.
+            </p>
+            <p>
+              {profile.location} · {profile.spoken}
+            </p>
+          </div>
+          <div>
+            <h3>Certifications</h3>
+            <Certificates />
+          </div>
+        </section>
+        <section className="chapter reach">
+          <h2>
+            Get in touch<span>.</span>
+          </h2>
+          <ContactPanel />
+        </section>
+        <Guestbook embedded />
+      </div>
+      <nav className="routeLinks" aria-label="Journey stops">
+        {["Network", "About", "Contact", "Guestbook"].map((label) => (
+          <a key={label} href={"#" + label.toLowerCase()}>
+            {label}
+          </a>
+        ))}
+        <a href="#top" aria-label="Back to top">
+          ↑
+        </a>
+      </nav>
     </>
   );
 }

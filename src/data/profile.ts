@@ -9,7 +9,7 @@ export const profile = {
   shortCollege: "IEM Kolkata",
   period: "July 2024 – present",
   school: "Vivekananda Mission School, Joka · ICSE 2022 · ISC 2024",
-  bio: "I build full-stack apps and experiment with machine learning, from matching people to jobs to spotting disease in a single leaf.",
+  bio: "I enjoy full-stack development, data analytics and machine learning. When I’m not coding, I like taking photos and editing videos.",
   spoken: "English, Bengali, Hindi",
   cgpa: "",
   photo: "",
@@ -24,6 +24,14 @@ export const profile = {
     Codeforces: "",
   },
   certificates: [
+    [
+      "Tata - Data Visualisation: Empowering Business with Effective Insights Job Simulation",
+      "https://www.theforage.com/completion-certificates/ifobHAoMjQs9s6bKS/MyXvBcppsW2FkNYCX_ifobHAoMjQs9s6bKS_6b2bd6f118e6e044536abb56_1798208153448_completion_certificate.pdf",
+    ],
+    [
+      "Deloitte Australia - Data Analytics Job Simulation",
+      "https://www.theforage.com/completion-certificates/9PBTqmSxAf6zZTseP/io9DzWKe3PTsiS6GG_9PBTqmSxAf6zZTseP_6b2bd6f118e6e044536abb56_1798043397036_completion_certificate.pdf",
+    ],
     [
       "HackerRank Python (Basic)",
       "https://www.hackerrank.com/certificates/6c1249a2274b",

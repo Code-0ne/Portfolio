@@ -1,0 +1,185 @@
+.home .afterRoute {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+  visibility: hidden;
+  overflow: hidden;
+}
+.home .afterRoute canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mask-image: none;
+  pointer-events: none;
+}
+.home .afterRoute .chapter {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0 8vw;
+  display: grid;
+  align-content: safe center;
+  align-items: center;
+  overflow-y: auto;
+  overflow-x: hidden;
+  pointer-events: auto;
+  border: 0;
+  scrollbar-width: thin;
+}
+.home .afterRoute .chapter[inert] {
+  pointer-events: none;
+}
+.home .afterRoute .chapter * {
+  animation: none;
+}
+.home .afterRoute .chapter::before {
+  display: none;
+}
+.home .afterRoute .reach {
+  grid-template-columns: 1fr;
+}
+.home .afterRoute .guestbook form {
+  gap: clamp(10px, 2dvh, 22px);
+}
+.home .afterRoute .about p {
+  margin: 14px 0;
+}
+.home .afterRoute .about .certificate {
+  padding-block: clamp(8px, 1.55dvh, 16px);
+}
+.home .routeLinks {
+  position: absolute;
+  z-index: 10;
+  bottom: 2.5%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 2vw, 36px);
+  visibility: hidden;
+  font:
+    500 clamp(12px, 1.1vw, 16px) "Instrument Sans",
+    sans-serif;
+  color: var(--sub);
+}
+.home .routeLinks a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  white-space: nowrap;
+}
+.home .routeLinks a:last-child {
+  font-size: 20px;
+}
+.home .routeLinks a:is([aria-current], :hover, :focus-visible) {
+  color: var(--one);
+}
+.home .routeLinks a[aria-current]::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 10px currentColor;
+}
+@media (max-width: 800px), (max-height: 670px) {
+  .home .afterRoute .chapter {
+    padding: 10dvh 6vw;
+    gap: 18px;
+  }
+  .home .afterRoute .about h2,
+  .home .afterRoute .guestbook h2 {
+    font-size: clamp(30px, 6dvh, 50px);
+    margin: 8px 0 12px;
+  }
+  .home .afterRoute .about h3 {
+    font-size: 20px;
+    margin: 0 0 6px;
+  }
+  .home .afterRoute .chapter p {
+    font-size: clamp(14px, 1.9dvh, 17px);
+    line-height: 1.4;
+    margin: 8px 0;
+  }
+  .home .afterRoute .about .certificate {
+    font-size: 14px;
+    padding-block: 7px;
+  }
+  .home .afterRoute .guestbook textarea {
+    min-height: 64px;
+    height: 12dvh;
+  }
+  .home .afterRoute .guestbook form {
+    gap: 10px;
+  }
+  .home .afterRoute .guestbook label {
+    gap: 3px;
+  }
+  .home .afterRoute .guestbook button {
+    padding: 12px 22px;
+  }
+  .home .afterRoute .reach h2 {
+    font-size: clamp(48px, 10vw, 86px);
+  }
+  .home .routeLinks {
+    bottom: 0.8%;
+    gap: 3vw;
+  }
+  .home .orbitMap .branchStage {
+    bottom: 9%;
+  }
+}
+@media (max-height: 680px) {
+  .home .afterRoute .chapter {
+    inset: 5% 0 10%;
+    height: 85%;
+    padding-block: 24px;
+  }
+}
+@media (max-width: 360px) {
+  .home .routeLinks {
+    gap: 8px;
+    font-size: 11px;
+  }
+}
+@media (max-width: 800px) {
+  .home .afterRoute .chapter {
+    padding-top: 14dvh;
+  }
+  .home .routeLinks {
+    left: 46%;
+    gap: 2.5vw;
+  }
+  .home .routeLinks a[aria-current]::before {
+    display: none;
+  }
+}
+@media (max-height: 680px) {
+  .home .afterRoute .chapter {
+    padding-top: 8dvh;
+    padding-bottom: 24px;
+  }
+}
+
+/* Leave room for multi-line credential names above the journey controls. */
+.home .afterRoute .about .certificate {
+  padding-block: clamp(7px, 1.15dvh, 14px);
+  line-height: 1.32;
+}
+@media (max-width: 800px) {
+  .home .afterRoute .about {
+    inset: 0 0 8%;
+    height: 92%;
+    padding-block: 12dvh 12px;
+    gap: 12px;
+  }
+  .home .afterRoute .about .certificate {
+    padding-block: 5px;
+  }
+}
+

@@ -72,7 +72,7 @@ export const projects: Project[] = [
     title: "CogniHire",
     tagline: "Candidate ranking with semantic search",
     description:
-      "A desktop candidate search tool built with Rwitabrato Hanpal for the Redrob Intelligent Candidate Discovery Challenge.",
+      "A desktop candidate search tool built for the Redrob Intelligent Candidate Discovery Challenge.",
     problem:
       "Keyword filters miss candidates who describe relevant work in different terms. The challenge also required offline ranking on a CPU.",
     approach:

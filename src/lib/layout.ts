@@ -1,6 +1,6 @@
 import { graph, layers } from "./graph";
 export type Point = { x: number; y: number };
-export function layout(width: number) {
+export function layout(width: number, available?: number) {
   const vertical = width < 715;
   const groups = layers.map((_, i) => graph.nodes.filter((n) => n.layer === i));
   const points = new Map<string, Point>(),
@@ -32,6 +32,29 @@ export function layout(width: number) {
     });
     if (vertical) height += 78 + 98 * Math.ceil(group.length / cols);
   });
+  if (available) {
+    // Compact portrait rows leave space for labels without scrolling inside the scene.
+    if (vertical) {
+      const rows = groups.map((g) => Math.ceil(g.length / 4));
+      const total = rows.reduce((a, b) => a + b, 0);
+      let row = 0;
+      groups.forEach((group, i) => {
+        group.forEach((n, j) => {
+          const offset = Math.floor(j / 4),
+            cols = Math.min(group.length - offset * 4, 4);
+          points.set(n.id, {
+            x: (width * ((j % 4) + 0.5)) / cols,
+            y: (available * (row + offset + 0.4)) / total,
+          });
+        });
+        row += rows[i];
+      });
+    } else {
+      for (const pt of points.values()) pt.y = available * (pt.y / height);
+      headers.forEach((pt) => (pt.y = available * 0.055));
+    }
+    height = available;
+  }
   return { points, headers, height, vertical };
 }
 export function curve(a: Point, b: Point, vertical: boolean) {

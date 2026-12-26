@@ -1,0 +1,621 @@
+.app .stage,
+.app .chapter h2,
+.app .mast {
+  font-family: "Instrument Sans", system-ui, sans-serif;
+}
+.app .stage .lead {
+  padding: clamp(24px, 5svh, 68px) 0 24px;
+}
+.stage .lead .eyebrow {
+  font:
+    500 16px "Instrument Sans",
+    system-ui;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--sub);
+}
+.stage .lead h1.ts-title {
+  font-weight: 540;
+  letter-spacing: -0.066em;
+  font-size: clamp(42px, 11.8vw, 174px);
+  line-height: 0.99;
+  margin: 16px 0 20px;
+}
+.lead h1.ts-title span {
+  background-image: linear-gradient(
+    110deg,
+    var(--one),
+    var(--two) 58%,
+    var(--three)
+  );
+}
+.stage .lead p {
+  max-width: 53ch;
+  font:
+    450 clamp(17px, 1.45vw, 22px)/1.45 "Instrument Sans",
+    system-ui;
+  text-wrap: balance;
+}
+.stage .launch {
+  margin: 22px auto 10px;
+}
+.stage .social {
+  font-size: 14px;
+}
+.app .storyTrack .sculpture {
+  background:
+    radial-gradient(
+      ellipse at 62% 44%,
+      color-mix(in srgb, var(--accent, var(--two)) 11%, transparent),
+      transparent 64%
+    ),
+    var(--bg);
+  --side: 5vw;
+  --travel: 0;
+  --progress: 0;
+}
+.storyTrack {
+  mask-image: linear-gradient(
+    transparent,
+    #000 68px,
+    #000 calc(100% - 36px),
+    transparent
+  );
+}
+.storyTrack .storyTop {
+  padding: 0 var(--side);
+  top: max(3svh, env(safe-area-inset-top));
+  font-size: 15px;
+}
+.storyTop .tour {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  border-radius: 32px;
+  white-space: nowrap;
+}
+.tour svg,
+.tour[aria-pressed="true"] {
+  color: var(--one);
+}
+.storyTop a {
+  font-size: inherit;
+  padding: 10px 0;
+  background: none;
+}
+.depthShade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, var(--bg), transparent 61%),
+    linear-gradient(0deg, var(--bg), transparent 28%);
+  opacity: calc(var(--reveal) * (1 - var(--travel) * 0.88));
+}
+.filmTrack {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--border);
+  pointer-events: none;
+}
+.filmTrack i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--one), var(--two), var(--three));
+  transform-origin: left;
+  transform: scaleX(var(--progress));
+}
+.storyTrack .storyPin {
+  top: calc(50% + var(--slot) * 38px);
+  right: 2%;
+  width: 32px;
+  justify-content: center;
+  height: 38px;
+}
+.storyTrack .storyPin span {
+  display: none;
+}
+.storyTrack .storyPin:hover span,
+.storyTrack .storyPin:focus-visible span {
+  display: block;
+  position: absolute;
+  right: 30px;
+  white-space: nowrap;
+}
+.storyTrack .storyPin i {
+  width: 7px;
+  height: 7px;
+}
+.storyTrack .storyPin[aria-current] i {
+  background: var(--accent);
+}
+.storyTrack .storyPin:not(:last-of-type)::after {
+  content: "";
+  position: absolute;
+  height: 17px;
+  width: 1px;
+  background: var(--sub);
+  opacity: 0.5;
+  top: calc(50% + 11px);
+}
+.storyTrack .sculpture .storyImage {
+  --angle: -9deg;
+  --size: 1;
+  left: 65%;
+  top: 49%;
+  height: auto;
+  width: min(50vw, 98svh);
+  border-radius: clamp(8px, 1vw, 20px);
+  box-shadow: 0 24px 65px #0005;
+  transform: translate(-50%, -50%) perspective(1100px)
+    translate3d(
+      calc(-84% * var(--turn)),
+      calc(-33% * var(--turn)),
+      calc(1390px * var(--turn))
+    )
+    rotateY(calc(var(--angle) + 60deg * var(--turn))) rotateX(3deg)
+    scale(var(--size));
+}
+.storyTrack [data-project="cognihire"] .storyImage {
+  --angle: 7deg;
+  --size: 1.07;
+}
+.storyTrack [data-project="admissions"] .storyImage {
+  --angle: -5deg;
+  --size: 0.98;
+}
+.storyTrack [data-project="briefready"] .storyImage {
+  --angle: 6deg;
+  aspect-ratio: 1.34;
+  width: min(43vw, 80svh);
+}
+.storyTrack .sculpture .storyCopy {
+  left: var(--side);
+  bottom: auto;
+  top: 49%;
+  width: 32%;
+  transform: translateY(calc(-50% + var(--turn) * -64px));
+  text-align: left;
+  text-shadow: none;
+}
+.storyCopy small {
+  font:
+    500 clamp(12px, 1.13vw, 17px) "Instrument Sans",
+    system-ui;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--accent);
+  margin-bottom: 18px;
+}
+.storyCopy button:first-of-type {
+  display: block;
+  text-align: inherit;
+  font-size: clamp(42px, 5.75vw, 108px);
+  letter-spacing: -0.06em;
+  font-weight: 540;
+  line-height: 0.99;
+}
+.storyCopy p {
+  margin: 18px 0 26px;
+  font-size: clamp(17px, 1.55vw, 25px);
+  max-width: 25ch;
+  text-wrap: balance;
+}
+.storyCopy .caseLink {
+  font-size: 16px;
+  letter-spacing: 0;
+  font-weight: 550;
+  gap: 10px;
+  border-bottom: 1px solid var(--accent);
+  padding: 8px 0;
+}
+.storyTrack figcaption {
+  font:
+    500 15px "Instrument Sans",
+    system-ui;
+  letter-spacing: 0;
+  text-transform: none;
+  bottom: max(3%, env(safe-area-inset-bottom));
+}
+.storyTrack .unfold {
+  font:
+    500 15px "Instrument Sans",
+    system-ui;
+  letter-spacing: 0;
+  text-transform: none;
+}
+@media (max-width: 800px) and (orientation: portrait), (max-width: 600px) {
+  .storyTrack .storyTop {
+    font-size: 13px;
+    --side: 4vw;
+  }
+  .storyTop .tour {
+    padding: 8px 10px;
+    gap: 5px;
+  }
+  .storyTrack .sculpture .storyImage {
+    width: min(82vw, 62svh);
+    left: 50%;
+    top: 32%;
+    --angle: 0deg;
+    --size: 1;
+  }
+  .storyTrack [data-project="briefready"] .storyImage {
+    width: min(73vw, 46svh);
+  }
+  .storyTrack .sculpture .storyCopy {
+    top: 61%;
+    left: 5%;
+    width: 90%;
+    text-align: center;
+    transform: translateY(calc(-36px * var(--turn)));
+  }
+  .storyCopy small {
+    margin-bottom: 8px;
+    font-size: 13px;
+  }
+  .storyCopy button:first-of-type {
+    font-size: clamp(29px, 7.9vw, 53px);
+    margin: auto;
+  }
+  .storyCopy p {
+    margin: 9px auto 6px;
+    font-size: clamp(15px, 2svh, 20px);
+    max-width: 36ch;
+  }
+  .storyCopy .caseLink {
+    font-size: 14px;
+    padding: 6px 0;
+  }
+  .storyTrack .storyPin {
+    top: 54%;
+    right: auto;
+    left: calc(50% + var(--slot) * 44px);
+    width: 44px;
+    height: 44px;
+  }
+  .storyTrack .storyPin:not(:last-of-type)::after {
+    height: 1px;
+    width: 23px;
+    top: 50%;
+    left: calc(50% + 11px);
+  }
+  .storyTrack .storyPin:hover span,
+  .storyTrack .storyPin:focus-visible span {
+    display: none;
+  }
+  .depthShade {
+    background: linear-gradient(
+      0deg,
+      var(--bg) 0%,
+      color-mix(in srgb, var(--bg) 88%, transparent) 34%,
+      transparent 66%
+    );
+  }
+}
+@media (max-width: 430px) {
+  .stage .lead h1.ts-title {
+    font-size: 12.1vw;
+  }
+  .stage .lead .eyebrow {
+    font-size: 13px;
+  }
+  .stage .launch > * {
+    padding: 0 12px;
+    font-size: 13px;
+  }
+  .stage .lead p {
+    font-size: 16px;
+  }
+}
+@media (max-height: 640px) {
+  .storyCopy p {
+    display: none;
+  }
+  .storyCopy small {
+    margin: 0 0 6px;
+  }
+  .storyCopy button:first-of-type {
+    font-size: clamp(24px, 5vw, 36px);
+  }
+  .storyTrack figcaption {
+    bottom: 1%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .storyTrack .sculpture .storyImage {
+    transform: translate(-50%, -50%);
+  }
+}
+.stage .introRole {
+  font:
+    500 clamp(14px, 1.25vw, 18px) "Instrument Sans",
+    system-ui;
+  color: var(--sub);
+}
+@media (max-width: 360px) {
+  .stage .introRole {
+    font-size: 13px;
+  }
+  .storyTop .tour {
+    font-size: 12px;
+    padding: 8px;
+  }
+  .storyTop a {
+    font-size: 12px;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .storyTrack .sculpture .storyImage {
+    width: min(43vw, 80svh);
+    left: 66%;
+    top: 48%;
+  }
+  .storyTrack .sculpture .storyCopy {
+    left: 5%;
+    top: 48%;
+    width: 34%;
+    text-align: left;
+    transform: translateY(-50%);
+  }
+  .storyTrack .storyPin {
+    display: none;
+  }
+  .storyCopy .caseLink {
+    margin-top: 8px;
+  }
+}
+.stage .lead h1.ts-title {
+  letter-spacing: -0.045em;
+}
+.app .chapter h2 {
+  letter-spacing: -0.042em;
+}
+.app .ask,
+.app .chat {
+  z-index: 10;
+}
+@media (max-width: 440px) {
+  .app .ask {
+    width: 38px;
+    height: 38px;
+    right: 8px;
+    bottom: 10px;
+  }
+  .storyTrack figcaption {
+    bottom: 6%;
+  }
+}
+/* Orbit: the project surfaces move with the world camera. Only navigation stays fixed. */
+.home .storyTrack .sculpture {
+  background: radial-gradient(
+    ellipse at 50% 47%,
+    color-mix(in srgb, var(--accent) 14%, var(--bg)),
+    var(--bg) 75%
+  );
+}
+.home .storyTrack .depthShade {
+  background:
+    linear-gradient(to top, var(--bg), transparent 26%),
+    radial-gradient(
+      ellipse at center,
+      transparent 54%,
+      color-mix(in srgb, var(--bg) 75%, transparent)
+    );
+  opacity: 0.74;
+  pointer-events: none;
+}
+.junctionTarget {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: transparent;
+  border-radius: 44%;
+}
+.junctionTarget:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+}
+.home .storyTrack .sculpture .storyCopy {
+  left: 4vw;
+  top: auto;
+  bottom: 6%;
+  width: auto;
+  max-width: 64vw;
+  text-align: left;
+  transform: none;
+  color: var(--text);
+  text-shadow: 0 2px 12px var(--bg);
+  pointer-events: none;
+}
+.home .storyCopy small {
+  margin-bottom: 6px;
+  font-size: 13px;
+  text-transform: none;
+  color: var(--text);
+}
+.home .storyCopy button:first-of-type {
+  font-size: clamp(32px, 4.1vw, 78px);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  margin: 0;
+  pointer-events: auto;
+}
+.home .storyCopy .caseLink {
+  font-size: 14px;
+  margin: 6px 0 0;
+  padding: 4px 0;
+  pointer-events: auto;
+}
+.home .storyCopy p {
+  display: none;
+}
+.home .storyTrack figcaption {
+  bottom: 5%;
+  left: auto;
+  right: 7%;
+  transform: none;
+  background: none;
+  gap: 5px;
+}
+.home .storyTrack figcaption button {
+  background: color-mix(in srgb, var(--bg) 50%, transparent);
+  border-color: transparent;
+}
+.home .storyTrack .storyPin {
+  right: 4%;
+  top: calc(21% + var(--slot) * 26px);
+  left: auto;
+  height: 26px;
+  width: auto;
+  font:
+    500 13px "Instrument Sans",
+    sans-serif;
+  transform: none;
+  gap: 7px;
+  opacity: 0.69;
+}
+.home .storyTrack .storyPin span {
+  display: block;
+  position: static;
+  background: none;
+  padding: 0;
+  text-shadow: 0 1px 4px var(--bg);
+}
+.home .storyTrack .storyPin[aria-current],
+.home .storyTrack .storyPin:hover {
+  opacity: 1;
+  color: var(--text);
+}
+.home .storyTrack .storyPin i {
+  width: 4px;
+  height: 4px;
+  box-shadow: none;
+  background: currentColor;
+}
+.home .storyTrack .storyPin[aria-current] i {
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+}
+.home .storyTrack .storyPin:after {
+  display: none;
+}
+.home .storyTrack .storyTop {
+  padding-inline: 4vw;
+}
+.home .storyTrack .tour {
+  background: none;
+  border: none;
+}
+.home .storyTrack .sculpture:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.062;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.83' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23g)' opacity='.95' d='M0 0h160v160H0z'/%3E%3C/svg%3E");
+}
+@media (max-width: 760px) {
+  .home .storyTrack .storyPin {
+    top: calc(15% + var(--slot) * 26px);
+    font-size: 12px;
+  }
+  .home .storyTrack .sculpture .storyCopy {
+    bottom: 16%;
+    max-width: 92vw;
+    left: 6%;
+  }
+  .home .storyTrack figcaption {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    bottom: 3%;
+  }
+  .home .storyTrack .tour {
+    padding: 5px;
+  }
+}
+@media (max-height: 560px) {
+  .home .storyTrack .storyPin {
+    display: none;
+  }
+  .home .storyTrack .sculpture .storyCopy {
+    bottom: 5%;
+  }
+  .home .storyTrack figcaption {
+    right: 10%;
+    left: auto;
+    transform: none;
+  }
+  .home .storyCopy small {
+    display: none;
+  }
+}
+.home .storyTrack .depthShade {
+  background:
+    linear-gradient(0deg, var(--bg), transparent 29%),
+    radial-gradient(ellipse 45% 34% at 6% 92%, var(--bg), transparent);
+  opacity: calc(0.94 - var(--travel) * 0.64);
+}
+.home .storyTrack .storyCopy {
+  text-shadow: 0 2px 10px var(--bg);
+}
+.home .storyTrack .storyCopy button {
+  text-shadow: inherit;
+}
+@media (max-width: 760px) {
+  .home .storyTrack .depthShade {
+    background:
+      linear-gradient(0deg, var(--bg), transparent 36%),
+      radial-gradient(ellipse 86% 25% at 8% 79%, var(--bg) 12%, transparent);
+  }
+}
+.wovenShot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  aspect-ratio: 1.74;
+  overflow: hidden;
+  border-radius: 5% / 9%;
+  opacity: var(--bloom);
+  clip-path: circle(calc(126% * var(--bloom)) at var(--origin));
+  mask-image:
+    linear-gradient(90deg, transparent, #000 3% 97%, transparent),
+    linear-gradient(transparent, #000 4% 96%, transparent);
+  mask-composite: intersect;
+}
+.wovenShot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+.wovenShot:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 14px var(--accent);
+  opacity: 0.55;
+  pointer-events: none;
+}
+@media (max-aspect-ratio: 107/100) {
+  .home .storyTrack .storyPin {
+    top: calc(13% + var(--slot) * 25px);
+  }
+  .home .storyTrack .sculpture .storyCopy {
+    bottom: 12%;
+    max-width: 92vw;
+  }
+  .home .storyCopy button:first-of-type {
+    font-size: clamp(23px, 6.6vw, 38px);
+  }
+}

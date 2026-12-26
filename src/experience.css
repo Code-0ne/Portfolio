@@ -1,0 +1,405 @@
+.home .opening {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  z-index: 9;
+  pointer-events: none;
+  mask-image: linear-gradient(
+    transparent,
+    #0004 18%,
+    #0008 36%,
+    #000 63%,
+    #000 90%,
+    transparent
+  );
+}
+.home .stage .lead {
+  position: relative;
+  z-index: 10;
+  pointer-events: none;
+  text-shadow: 0 2px 15px var(--bg);
+}
+.home .stage .lead a {
+  pointer-events: auto;
+}
+.home .stage .lead h1 {
+  line-height: 1.03;
+  letter-spacing: -0.066em;
+  margin-block: 18px 22px;
+}
+.home .stage .lead p {
+  line-height: 1.54;
+  max-width: 48ch;
+  color: var(--text);
+  font-weight: 440;
+}
+.home .stage .launch {
+  margin-block: 28px 14px;
+}
+.home .stage .lead .social {
+  gap: 26px;
+}
+.home .stage .lead .social a {
+  color: var(--text);
+}
+.home
+  .storyTrack
+  .sculpture.between:not(:focus-within)
+  :is(.storyPin, figcaption, .storyTop a) {
+  opacity: 0;
+  pointer-events: none;
+}
+.home .routeLinks.moving:not(:focus-within) {
+  opacity: 0;
+  pointer-events: none;
+}
+.home .routeLinks,
+.home .storyTrack :is(.storyTop a, .storyPin, figcaption) {
+  transition: opacity 0.26s ease;
+}
+.home .storyTrack .storyCopy small,
+.home .storyTrack .storyCopy .caseLink {
+  color: var(--accent);
+}
+.home .storyTrack .storyCopy button:first-of-type {
+  letter-spacing: -0.052em;
+}
+.map g[data-traced]:not(.faded) {
+  opacity: 0.94;
+  stroke-width: 2.1;
+  filter: drop-shadow(0 0 4px currentColor);
+}
+.map [data-explored] .orb {
+  outline: 1px solid var(--one);
+  outline-offset: 5px;
+}
+.map [data-explored] .caption::before {
+  content: "✓ ";
+  color: var(--one);
+}
+.home .orbitMap .traceCount {
+  position: absolute;
+  z-index: 4;
+  top: calc(4% + 43px);
+  left: 5%;
+  font-size: 12px;
+  color: var(--one);
+  opacity: var(--mapUI, 0);
+}
+.home .afterRoute .about h2 {
+  font-size: clamp(36px, 4.6vw, 74px);
+  line-height: 1.06;
+}
+.home .afterRoute .about h3 {
+  font-size: clamp(21px, 2vw, 29px);
+  margin-bottom: 12px;
+}
+.subjects > div {
+  border-top: 1px solid var(--border);
+}
+.subjects > div > button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 13px 0;
+  text-align: left;
+  font-weight: 560;
+  color: var(--text);
+  font-size: clamp(15px, 1.25vw, 19px);
+}
+.subjects button small {
+  margin-left: auto;
+  color: var(--sub);
+  font-size: 13px;
+}
+.subjects button[aria-expanded="true"] {
+  color: var(--one);
+}
+.subjects button[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.home .afterRoute .about .subjects .certificate,
+.subjects a.certificate {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: clamp(14px, 1.1vw, 17px);
+  color: var(--sub);
+  line-height: 1.4;
+  padding: 9px 0 9px 20px;
+  letter-spacing: 0;
+}
+.home .afterRoute .about .subjects .certificate:hover,
+.subjects a.certificate:hover {
+  color: var(--one);
+}
+.subjects svg {
+  flex-shrink: 0;
+}
+.subjects a:last-child {
+  margin-bottom: 12px;
+}
+.publicNotes:empty {
+  display: none;
+}
+.publicNotes {
+  max-height: 25dvh;
+  overflow: auto;
+  margin-top: 20px;
+  overflow-wrap: anywhere;
+}
+.publicNotes blockquote {
+  padding-left: 16px;
+  border-left: 2px solid var(--one);
+  line-height: 1.5;
+}
+.publicNotes footer {
+  margin: 6px 0 14px;
+  color: var(--sub);
+  font-size: 0.87em;
+}
+.guestbook button:disabled {
+  opacity: 0.6;
+}
+.app dialog.studyPanel {
+  width: min(760px, 100vw);
+  background: var(--panel);
+  scrollbar-width: thin;
+}
+.studyPanel article {
+  padding: 0 clamp(20px, 4vw, 52px) 52px;
+}
+.studyPanel .panelBar {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--panel);
+  padding: 18px 0;
+}
+.studyPanel h2#detail {
+  font:
+    560 clamp(32px, 4vw, 56px)/1.06 "Instrument Sans",
+    sans-serif;
+  letter-spacing: -0.045em;
+  margin: 26px 0 16px;
+}
+.study {
+  --accent: var(--hue, var(--one));
+  font-family: "Instrument Sans", sans-serif;
+}
+[data-theme="Light"] .study {
+  --accent: var(--ink);
+}
+[data-theme="Matrix-lite"] .study {
+  --accent: var(--one);
+}
+.study .studyMeta {
+  display: flex;
+  align-items: center;
+  color: var(--accent);
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 14px;
+}
+.studyMeta span {
+  margin-right: auto;
+}
+.study .studyMeta a {
+  color: var(--text);
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  font-size: 15px;
+  text-decoration: none;
+}
+.study .studyMeta a:hover {
+  color: var(--accent);
+}
+.study p {
+  font-size: 17px;
+  line-height: 1.58;
+  color: var(--sub);
+  margin: 10px 0 18px;
+}
+.study p.lede {
+  font-size: clamp(17px, 1.5vw, 20px);
+  line-height: 1.46;
+  margin-block: 22px;
+}
+.study .lens {
+  margin: 0 0 36px;
+}
+.study .lens > a {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.74;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--bg);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.lens > a img {
+  position: absolute;
+  max-width: none;
+  height: auto;
+  transition:
+    width 0.55s,
+    left 0.55s,
+    top 0.55s,
+    transform 0.55s;
+}
+.lens > a svg {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  padding: 7px;
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--text);
+}
+.lensControls {
+  display: flex;
+  gap: 18px;
+  border-bottom: 1px solid var(--border);
+}
+.lensControls button {
+  padding: 14px 0 12px;
+  color: var(--sub);
+  border-bottom: 2px solid transparent;
+  font-size: 15px;
+}
+.lensControls button[aria-pressed="true"] {
+  border-color: currentColor;
+  color: var(--accent);
+}
+.study figcaption {
+  color: var(--sub);
+  margin: 12px 0;
+  line-height: 1.5;
+  font-size: 15px;
+}
+.study h3 {
+  font-size: clamp(21px, 2.1vw, 27px);
+  letter-spacing: -0.028em;
+  line-height: 1.2;
+  font-weight: 570;
+  margin: 32px 0 14px;
+}
+.study .pipeline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 28px 0;
+  list-style: none;
+  padding: 0;
+  font-size: 14px;
+  line-height: 1.2;
+  text-align: center;
+}
+.pipeline li {
+  position: relative;
+  padding-top: 23px;
+}
+.pipeline li:before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--accent);
+}
+.pipeline li:first-child:before {
+  left: 50%;
+}
+.pipeline li:last-child:before {
+  right: 50%;
+}
+.pipeline li:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: calc(50% - 5px);
+  width: 10px;
+  height: 10px;
+  border-radius: 100%;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+}
+.study .result {
+  padding-left: 18px;
+  border-left: 2px solid var(--accent);
+  color: var(--text);
+}
+@media (max-width: 800px) {
+  .home .orbitMap .traceCount {
+    left: auto;
+    right: 5%;
+    top: auto;
+    bottom: 7.2%;
+    font-size: 11px;
+  }
+  .home .afterRoute .about .subjects .certificate {
+    padding-block: 6px;
+    font-size: 14px;
+  }
+  .subjects > div > button {
+    padding: 10px 0;
+  }
+  .study .pipeline {
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+  .lensControls {
+    gap: 14px;
+  }
+  .lensControls button {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lens > a img,
+  .home .routeLinks {
+    transition: none;
+  }
+}
+
+.home .stage .lead h1 span {
+  text-shadow: none;
+}
+.home .stage .lead p {
+  text-shadow:
+    0 1px 3px var(--bg),
+    0 0 8px var(--bg),
+    0 0 16px var(--bg);
+}
+.home .storyTrack .sculpture.introView .storyTop:not(:focus-within) {
+  visibility: hidden;
+}
+.home .storyTrack .sculpture.introView figcaption:not(:focus-within) {
+  visibility: hidden;
+}
+.home .stage .lead .social a {
+  font-size: 15px;
+}
+.home .stage .lead .launch a {
+  min-height: 48px;
+}
+.study .lens > a {
+  cursor: zoom-in;
+}
+@media (max-width: 480px) {
+  .home .stage .lead p {
+    font-size: 16px;
+    max-width: 34ch;
+  }
+  .home .stage .lead .social {
+    gap: 18px;
+  }
+  .home .stage .lead .social a {
+    font-size: 14px;
+  }
+}

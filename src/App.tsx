@@ -1,8 +1,12 @@
+import "./experience.css";
+import { visit } from "./hooks/useTrail";
+import { useEffect } from "react";
+import { Cursor } from "./components/Cursor";
 import { About } from "./components/About";
-import { Projects } from "./components/Projects";
+import "./constellation.css";
 import { useDetail } from "./hooks/useDetail";
 import { useState, lazy, Suspense } from "react";
-import { MessagesSquare } from "lucide-react";
+import { ZoomOut, MessagesSquare } from "lucide-react";
 import { useTheme } from "./hooks/useTheme";
 import { useActiveNodes } from "./hooks/useActiveNodes";
 import { NetworkCanvas } from "./components/NetworkCanvas";
@@ -17,6 +21,9 @@ export default function App() {
     { selected, open, close } = useDetail(),
     [query, set] = useState(""),
     [chat, show] = useState(false);
+  useEffect(() => {
+    if (selected) visit(selected);
+  }, [selected]);
   const theme = useTheme();
   const { active, projects, experiences, results } = useActiveNodes(query);
   function closeChat() {
@@ -27,6 +34,7 @@ export default function App() {
   }
   return (
     <div className="app" id="top" data-theme={theme.theme}>
+      <Cursor />
       <TopBar
         {...theme}
         list={list}
@@ -42,28 +50,32 @@ export default function App() {
         <ListView />
       ) : (
         <main className="wrap home">
-          <Hero covered={!!selected} theme={theme.theme} />
-          <Projects open={open} />
-          <section id="network" className="chapter explore">
-            <div className="eyebrow">02 / Interactive network</div>
-            <div className="exploreHead">
-              <h2>Explore the map</h2>
-              <QueryBar
-                value={query}
+          <Hero open={open} covered={!!selected} theme={theme.theme}>
+            <section className="orbitMap" aria-label="Skills map">
+              <div className="mapBar">
+                <span className="sectionSignal">Skills map</span>
+                <button className="backSphere">
+                  <ZoomOut size={16} /> Back to sphere
+                </button>
+              </div>
+              <div className="exploreHead">
+                <QueryBar
+                  value={query}
+                  open={open}
+                  results={results}
+                  set={set}
+                  count={projects.length}
+                  experiences={experiences}
+                />
+              </div>
+              <NetworkCanvas
                 open={open}
-                results={results}
-                set={set}
-                count={projects.length}
-                experiences={experiences}
-              />
-            </div>
-            <NetworkCanvas
-              open={open}
-              active={active}
-              selected={selected}
-            />{" "}
-          </section>
-          <About />
+                active={active}
+                selected={selected}
+              />{" "}
+            </section>
+            <About />
+          </Hero>
         </main>
       )}
       {chat ? (

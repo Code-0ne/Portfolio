@@ -22,11 +22,19 @@ Open the URL printed by Vite. In PowerShell use npm.cmd if script execution is r
 
 Use View projects for a quick summary. Search by technology, project or subject. Enter opens the first result, and Escape clears search. Each open panel has a direct URL such as #node-agroscan. Use Back to close it.
 
-Tab to a node and press Enter or Space. In the dialog, Left and Right follow the first incoming or outgoing edge. Up and Down select a related chip. Enter follows it. Escape closes the panel. List view provides a linear alternative. Search matches tools, project text, skill groups and aliases. The rotating artwork is drawn locally from 3D curves. Drag it or use the arrow keys to turn it, switch forms with the previous and next controls, or pause rotation. Reduced motion disables automatic rotation.
+Tab to a node and press Enter or Space. In the dialog, Left and Right follow the first incoming or outgoing edge. Up and Down select a related chip. Enter follows it. Escape closes the panel. List view provides a linear alternative. Search matches tools, project text, skill groups and aliases. The rotating artwork is drawn locally from 3D curves. Scroll below the introduction to unfold the sphere and follow the project nodes. Select a glowing project symbol or title to open the case study. Skip to skills moves directly to the network. Skills map plays the zoom transition. Use Back to sphere to return. Reduced motion disables automatic rotation.
 
 ## Guestbook
 
-The form opens an email draft. Visitors send it from their email app. Review submissions and add approved public notes as { name, message } entries in src/data/guestbook.ts, then rebuild. Never include sender addresses. No backend is required.
+Node 22.13+ is required. Both Vite development and preview servers provide /api/guestbook. Submissions stay in .env.guestbook.sqlite in the project folder until you review them. Keep this file private and back it up. The guestbook does not send email on these servers.
+
+- Run `npm run guestbook` to list notes with their IDs.
+- Run `npm run guestbook -- approve 1` to publish note 1, or use `hide 1` to unpublish it. Replace 1 with the actual ID. Refresh the site to see updates.
+- Use `npm run guestbook -- delete 1` to permanently remove a note.
+
+The database is local. Static deployments (GitHub Pages, Vercel static output, standalone HTML) fall back to an email draft when the endpoint is absent. For public submissions, run the middleware in server/guestbook.mjs on a Node host with durable storage at the same URL, set GUESTBOOK_DB to a private writable location, and add hosting-level spam controls. Vite preview is for local checks.
+
+The skills map remembers projects opened or viewed for 850 ms in the current browser tab. The reset control clears that trail. Edit the walkthroughs and project colours in src/data/studies.ts.
 
 ## Graph and data
 
@@ -91,3 +99,6 @@ jobs:
 ```
 
 Check the Pages URL from the workflow after it completes. Run Lighthouse on the published site to measure real hosting conditions.
+## Project tour
+
+Choose Play tour to visit the four projects automatically. Scroll, touch the page or press a key to resume manual browsing. Select a glowing symbol to open its case study and screenshot. Reduced motion removes autoplay and camera transitions. Instrument Sans is bundled locally under the SIL Open Font License in public/Instrument-Sans-OFL.txt.

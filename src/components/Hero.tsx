@@ -3,31 +3,33 @@ import { profile } from "../data/profile";
 import type { Theme } from "../themes";
 import { Sculpture } from "./Sculpture";
 export function Hero({
+  children,
   theme,
+  open,
 
   covered,
 }: {
+  children: React.ReactNode;
   theme: Theme;
+  open: (id: string) => void;
 
   covered: boolean;
 }) {
   const [first, ...last] = profile.name.split(" ");
   return (
     <section className="stage" aria-label="Introduction">
+      <canvas className="opening" hidden aria-hidden="true" />
       <div className="lead">
-        <div className="eyebrow">
-          <i /> {profile.year.replace(" ", "-")} CSE student ·{" "}
-          {profile.shortCollege}
+        <div className="introRole">
+          {profile.year.replace(" ", "-")} CSE student · {profile.shortCollege}
         </div>
-        <h1>
-          {first}
-          <br />
-          <span>{last.join(" ")}</span>
+        <h1 className="ts-title">
+          {first} <span>{last.join(" ")}</span>
         </h1>
         <p>{profile.bio}</p>
         <div className="launch">
-          <a className="primary" href="#projects">
-            View projects <ArrowDownRight />
+          <a className="primary ts-button" href="#project-story">
+            Explore projects <ArrowDownRight />
           </a>
           <a className="mapLink" href="#network">
             <Network /> Skills map
@@ -41,7 +43,9 @@ export function Hero({
           ))}
         </div>
       </div>
-      <Sculpture theme={theme} covered={covered} />
+      <Sculpture open={open} theme={theme} covered={covered}>
+        {children}
+      </Sculpture>
     </section>
   );
 }
