@@ -2,3 +2,23 @@ node_modules/
 dist/
 .DS_Store
 _CV_mine.pdf
+
+.env.guestbook.sqlite*
+
+# Local tool/scratch artifacts
+.taste-skill/
+
+# Local env/log noise
+*.local
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Generated/local snapshots & audit artifacts
+/1280.png
+/360.png
+/768.png
+/full.png
+/neural-audit.json
+/Portfolio.html
+/*.zip
