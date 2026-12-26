@@ -9,11 +9,10 @@ export const profile = {
   shortCollege: "IEM Kolkata",
   period: "July 2024 – present",
   school: "Vivekananda Mission School, Joka · ICSE 2022 · ISC 2024",
-  bio: "I enjoy full-stack development, data analytics and machine learning. When I’m not coding, I like taking photos and editing videos.",
+  bio: "I enjoy full-stack development, data analytics and machine learning. When I’m not coding, I like taking photos and reading books.",
   spoken: "English, Bengali, Hindi",
   cgpa: "",
   photo: "",
-  community: "Outside of coding, I enjoy photography and video editing.",
   role: "B.Tech CSE Student",
   links: {
     Email: "mailto:anushkaatanu20@gmail.com",

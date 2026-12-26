@@ -36,7 +36,6 @@ export function Content({ id }: { id: string }) {
         </p>
         <p>{profile.location}</p>
         <p>{profile.bio}</p>
-        <p>{profile.community}</p>
         <p>Spoken languages: {profile.spoken}</p>
         <Tags
           items={[
